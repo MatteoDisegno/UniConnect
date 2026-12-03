@@ -14,6 +14,9 @@
 
         if(filter_var($email,FILTER_VALIDATE_EMAIL)){
 
+        //TO DO: non mettere su github la password della mail magari
+        // Non è la vera password della mail è una che si crea appositamente per altre
+        // applicazioni come la nostra.
 
             //invia la mail
             $mail = new PHPMailer();

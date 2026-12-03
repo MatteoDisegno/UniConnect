@@ -7,6 +7,7 @@
         <h2>Inserisci il codice di conferma inviato tramite mail all'indirizzo che hai fornito</h2>
 
         <?php
+        //TO DO: aggiustare TUTTA la grafica
             if(isset($_GET["err_msg"])){
                 $contenuto = $_GET["err_msg"];
                 $messaggio = "
@@ -19,7 +20,7 @@
         ?>
 
         <div class="container">
-            <form action="Verifica.php" method="post">
+            <form action="aggiunta_account.php" method="post">
 
                 <div class="form-group">
                     <label for="email">Codice verifica</label>

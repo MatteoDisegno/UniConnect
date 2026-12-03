@@ -15,10 +15,14 @@
         $corso = $_SESSION["corso"];
 
         //Stato account 1 = account attivo
-        $query = "INSERT INTO `utente`(`email`, `password`, `nome`, `cognome`, `eta`, `corso`, `stato_account`) 
-        VALUES ('$email,'$hashed_password','$nome','$cognome',$eta,'$corso',1)";
 
-        %conn->query($query);
+        //TO DO: sanitizzazione input
+        $query = "INSERT INTO `utente`(`email`, `password`, `nome`, `cognome`, `eta`, `corso`, `stato_account`) 
+        VALUES ('$email','$hashed_password','$nome','$cognome',$eta,'$corso',1)";
+
+        echo "$query";
+
+        $conn->query($query);
 
         unset($_SESSION['email']);
         unset($_SESSION['password']);
