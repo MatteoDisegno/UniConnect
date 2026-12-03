@@ -24,7 +24,7 @@
             $mail->SMTPDebug  = 3;
             $mail->SMTPSecure = 'tls';
             $mail->Username = "uniconnect.assistance@gmail.com"; // Nome utente SMTP autenticato
-            $mail->Password = "RagazzaFiller118@ "; // Password account email con SMTP autenticato
+            $mail->Password = "ofidakclzuposmgq"; // Password account email con SMTP autenticato
             $mail->Priority    = 1; // Highest priority - Email priority (1 = High, 3 = Normal, 5 = low)
             $mail->From     = "uniconnect.assistance@gmail.com";
             $mail->FromName = "UniConnect";
