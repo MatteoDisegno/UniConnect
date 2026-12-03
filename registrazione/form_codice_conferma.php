@@ -13,7 +13,7 @@
                 <div color='red'>
                     <h2>".$contenuto."</h2>
                 </div>
-                "
+                ";
                 echo $messaggio;
             }
         ?>
