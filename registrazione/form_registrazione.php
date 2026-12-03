@@ -7,6 +7,7 @@
       <h3><div align="center">Registrati al nostro sito</div></h3>
       
       <!-- <?php
+       session_start();
         /*if(isset($_GET["msg"])){
             echo "<div align='center'>";
             echo "<h3 color='red'>" . $_GET["msg"] . "</h3>";

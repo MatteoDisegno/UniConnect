@@ -1,5 +1,7 @@
 <?php
 
+    session_start();
+
     use PHPMailer\PHPMailer\PHPMailer;
     use PHPMailer\PHPMailer\SMTP;
     use PHPMailer\PHPMailer\Exception;
@@ -11,6 +13,8 @@
     function inviomail($email, $oggetto, $messaggio){
 
         if(filter_var($email,FILTER_VALIDATE_EMAIL)){
+
+
             //invia la mail
             $mail = new PHPMailer();
             $mail->IsSMTP(); // Utilizzo della classe SMTP al posto del comando php mail()
@@ -55,7 +59,7 @@
     $n5 = rand(0,9);
     $n6 = rand(0,9);
     $codice = $n1.$n2.$n3.$n4.$n5.$n6;
-    $_SESSION['codice_cambio'] = $codice;
+    $_SESSION['codice_conferma'] = $codice;
 
     $messaggio_mail = "Il codice di conferma è: ".$codice;
 

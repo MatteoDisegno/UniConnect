@@ -6,6 +6,7 @@
   <h3><div align="center">Benvenuto</div></h3>
 
   <?php
+  session_start();
   /*
      if(isset($_GET['msg'])){
         echo "<h4 align='center'>".$_GET['msg']."</h4>";

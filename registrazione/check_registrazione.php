@@ -1,4 +1,7 @@
 <?php
+
+    session_start();
+    
     include("../connessione_db.inc");
 
     $email = $_POST["email"];
