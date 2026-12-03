@@ -20,6 +20,7 @@
 
             //invia la mail
             $mail = new PHPMailer();
+            $mail->CharSet ='UTF-8'; //Per visualizzare nel testo della mail i caratteri accentati
             $mail->IsSMTP(); // Utilizzo della classe SMTP al posto del comando php mail()
             $mail->SMTPAuth = true; // Autenticazione SMTP
             $mail->Host = "smtp.gmail.com";

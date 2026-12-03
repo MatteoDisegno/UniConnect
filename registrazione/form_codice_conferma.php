@@ -35,7 +35,7 @@
                         </td>
                         <td>
                         <div align="right">
-                                <a class="btn btn-danger" href="aggiunta_account.php">Annulla tutto</a>
+                                <a class="btn btn-danger" href="form_registrazione.php">Annulla tutto</a>
                         </div>
                         </td>
                     </tr>
