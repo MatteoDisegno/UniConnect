@@ -26,8 +26,8 @@
         <h1 class="mb-4">Benvenuto su UniConnect</h1>
 
         <div class="d-flex justify-content-center gap-3 mb-4">
-            <a class="btn btn-primary btn-lg" href="login_form.php" role="button">Accedi</a>
-            <a class="btn btn-outline-primary btn-lg" href="form_registrazione.html" role="button">Registrati</a>
+            <a class="btn btn-primary btn-lg" href="login/login_form.php" role="button">Accedi</a>
+            <a class="btn btn-outline-primary btn-lg" href="registrazione/form_registrazione.php" role="button">Registrati</a>
         </div>
 
         <p class="text-muted mb-0">Sviluppato da Matteo Disegno, Michele Lorusso, Chiara Lippolis</p>

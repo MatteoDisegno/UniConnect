@@ -7,12 +7,12 @@
       <h3><div align="center">Registrati al nostro sito</div></h3>
       
       <!-- <?php
-        if(isset($_GET["msg"])){
+        /*if(isset($_GET["msg"])){
             echo "<div align='center'>";
             echo "<h3 color='red'>" . $_GET["msg"] . "</h3>";
             echo "</div>";
         }
-      ?> -->
+      */ ?> -->
       
       <div class="container">
       <form action="ControlloRegistra.php" method="post">
@@ -49,24 +49,22 @@
          <label for="corso">Corso di studi</label>
          <input type="text" class="form-control" name="corso" placeholder="Inserire corso di studi" required>
       </div>
-
-
     
       <table width="100%">
         <tr>
             <td>
-                <button type="reset" class="btn btn-secondary">Reset</button>
-                <button type="submit" class="btn btn-primary">Registrati!</button>
+               <button type="reset" class="btn btn-secondary">Reset</button>
+               <button type="submit" class="btn btn-primary">Registrati!</button>
             </td>
             <td>
-                <div align="right">
-                    <a class="btn btn-danger" href="index.php">Torna indietro</a>
-                </div>
+               <div align="right">
+                     <a class="btn btn-danger" href="index.php">Torna indietro</a>
+               </div>
             </td>
-        </tr>
-    </table>
-    <br>
-    <br>
+         </tr>
+      </table>
+
+      <br><br>
       
       </form>
       </div>
