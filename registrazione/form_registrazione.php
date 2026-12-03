@@ -59,7 +59,7 @@
             </td>
             <td>
                <div align="right">
-                     <a class="btn btn-danger" href="index.php">Torna indietro</a>
+                     <a class="btn btn-danger" href="../index.php">Torna indietro</a>
                </div>
             </td>
          </tr>

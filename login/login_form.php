@@ -32,7 +32,7 @@
                 <button type="submit" class="btn btn-primary">Invia</button>
             </td>
             <td align="right">
-                <a class="btn btn-danger" href="index.php">Torna indietro</a>
+                <a class="btn btn-danger" href="../index.php">Torna indietro</a>
             </td>
         </tr>
     </table>
