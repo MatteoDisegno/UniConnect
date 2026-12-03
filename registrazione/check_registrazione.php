@@ -1,5 +1,5 @@
 <?php
-    include("../connessione.inc");
+    include("../connessione_db.inc");
 
     $email = $conn->mysqli_real_escape_string($_POST["email"]);
 
