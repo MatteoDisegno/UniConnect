@@ -15,7 +15,7 @@
       */ ?> -->
       
       <div class="container">
-      <form action="ControlloRegistra.php" method="post">
+      <form action="check_registrazione.php" method="post">
 
       <div class="form-group">
          <label for="email">Indirizzo e-mail</label>
