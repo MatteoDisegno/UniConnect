@@ -13,6 +13,7 @@
             $msg = "
                 <h2>Benvenuto ".$nome." ".$cognome."</h2>
             ";
+            echo $msg;
         ?>
         <h3>Qui vanno i vari link</h3>
         <a href="logout.php">Logout</a>

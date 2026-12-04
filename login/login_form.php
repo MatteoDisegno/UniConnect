@@ -1,23 +1,12 @@
 <html>
   <head>
     <title>Login</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">  </head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">  
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  </head>
   <body>
   <h3 class="text-center mt-4">Benvenuto</h3>
 
-  <?php
-    session_start();
-
-    if(isset($_GET["err_msg"])){
-      $contenuto = $_GET["err_msg"];
-      $messaggio = "
-      <div class='alert alert-danger mt-3 text-center d-flex align-items-center justify-content-center' role='alert' style='width: fit-content; max-width: 90%;'>
-        <i class='bi bi-exclamation-triangle-fill me-2'></i>$contenuto
-      </div>
-      ";
-      echo $messaggio;
-    }
-  ?> 
   <div class="container">
    <form action="controllo_login.php" method="post">
 
@@ -30,7 +19,20 @@
       <label for="password">Password</label>
       <input type="password" class="form-control" name="password" id="pw">
       <input type="checkbox" onclick="showPassword()">Mostra password
-    </div>
+      <?php
+        session_start();
+
+        if(isset($_GET["err_msg"])){
+          $contenuto = $_GET["err_msg"];
+          $messaggio = "
+          <div class='alert alert-danger mt-3 text-center d-flex align-items-center justify-content-center' role='alert' style='width: fit-content; max-width: 90%;'>
+            <i class='bi bi-exclamation-triangle-fill me-2'></i>$contenuto
+          </div>
+          ";
+          echo $messaggio;
+        }
+      ?> 
+   </div>
     
     <table align="center" width="100%">
         <tr>
