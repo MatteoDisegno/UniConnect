@@ -15,7 +15,7 @@
 
     if($result->num_rows >0){
         //EMAIL GIA ESISTENTE NEL DB
-        $msg = urlencode("Indirizzo email già in uso, cambia indirizzo o torna indietro e procedi con il login");
+        $msg = urlencode("Indirizzo email già in uso, cambia indirizzo o torna indietro e procedi con il login!");
         header("Location: form_registrazione.php?err_msg=" . $msg);
     }else{
         //EMAIL NON PRESENTE NEL DB
