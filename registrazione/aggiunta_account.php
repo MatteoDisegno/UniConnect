@@ -6,13 +6,13 @@
 
     if($_SESSION["codice_conferma"]==$_POST["codice_inserito"] && $_POST["codice_inserito"] != ""){
 
-        $email = $_SESSION['email'];
-        $password = $_SESSION["password"];
+        $email = $_SESSION['email_reg'];
+        $password = $_SESSION["password_reg"];
         $hashed_password = hash('sha256',$password);
-        $nome = $_SESSION["nome"];
-        $cognome = $_SESSION["cognome"];
-        $eta = $_SESSION["eta"];
-        $corso = $_SESSION["corso"];
+        $nome = $_SESSION["nome_reg"];
+        $cognome = $_SESSION["cognome_reg"];
+        $eta = $_SESSION["eta_reg"];
+        $corso = $_SESSION["corso_reg"];
 
         //Stato account 1 = account attivo
 
@@ -24,12 +24,12 @@
 
         $conn->query($query);
 
-        unset($_SESSION['email']);
-        unset($_SESSION['password']);
-        unset($_SESSION['nome']);
-        unset($_SESSION['cognome']);
-        unset($_SESSION['eta']);
-        unset($_SESSION['corso']);
+        unset($_SESSION['email_reg']);
+        unset($_SESSION['password_reg']);
+        unset($_SESSION['nome_reg']);
+        unset($_SESSION['cognome_reg']);
+        unset($_SESSION['eta_reg']);
+        unset($_SESSION['corso_reg']);
         unset($_SESSION['codice_conferma']);
 
         header('Location: ../index.php');

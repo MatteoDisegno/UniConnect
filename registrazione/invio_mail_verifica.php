@@ -53,7 +53,7 @@
 
     //COMPOSIZIONE EMAIL CON CODICE DI CONFERMA
 
-    $dest = $_SESSION["email"];
+    $dest = $_SESSION["email_reg"];
     $oggetto_mail = "Codice registrazione UniConnect";
        
     $n1 = rand(0,9);

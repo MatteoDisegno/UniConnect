@@ -6,14 +6,20 @@
   <h3 class="text-center mt-4">Benvenuto</h3>
 
   <?php
-  session_start();
-  /*
-     if(isset($_GET['msg'])){
-        echo "<h4 align='center'>".$_GET['msg']."</h4>";
-     }*/
+    session_start();
+
+    if(isset($_GET["err_msg"])){
+      $contenuto = $_GET["err_msg"];
+      $messaggio = "
+      <div class='alert alert-danger mt-3 text-center d-flex align-items-center justify-content-center' role='alert' style='width: fit-content; max-width: 90%;'>
+        <i class='bi bi-exclamation-triangle-fill me-2'></i>$contenuto
+      </div>
+      ";
+      echo $messaggio;
+    }
   ?> 
   <div class="container">
-   <form action="Verifica.php" method="post">
+   <form action="controllo_login.php" method="post">
 
     <div class="form-group">
       <label for="email">Indirizzo e-mail</label>
