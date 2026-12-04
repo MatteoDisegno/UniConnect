@@ -3,7 +3,7 @@
     <title>Login</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">  </head>
   <body>
-  <h3><div align="center">Benvenuto</div></h3>
+  <h3 class="text-center mt-4">Benvenuto</h3>
 
   <?php
   session_start();
@@ -20,7 +20,7 @@
       <input type="text" class="form-control" name="email">
     </div>
 
-    <div class="form-group">
+    <div class="mb-3">
       <label for="password">Password</label>
       <input type="password" class="form-control" name="password" id="pw">
       <input type="checkbox" onclick="showPassword()">Mostra password

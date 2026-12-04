@@ -4,7 +4,7 @@
 
     session_start();
 
-    if($_SESSION["codice_conferma"]==$_POST["codice_inserito"]){
+    if($_SESSION["codice_conferma"]==$_POST["codice_inserito"] && $_POST["codice_inserito"] != ""){
 
         $email = $_SESSION['email'];
         $password = $_SESSION["password"];
