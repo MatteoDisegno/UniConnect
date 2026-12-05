@@ -17,7 +17,7 @@
         $hash_password_vera = $row["password"];
         if($hash_inserito==$hash_password_vera){
             //L'HASH DELLE PASSWORD CORRISPONDONO
-            $_SESSION["login_check"]==true;
+            $_SESSION["login_check"]=true;
             $_SESSION["email_utente"] = $email;
             $_SESSION["nome_utente"] = $row["nome"];
             $_SESSION["cognome_utente"] = $row["cognome"];

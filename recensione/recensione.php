@@ -28,7 +28,7 @@
                         </form>
                     </div>
                     <div class="card-footer">
-                        <p style="text-align: center;">Torna indietro <a href="home.php" style="color: #5627FF;">Home</a></p>
+                        <p style="text-align: center;">Torna indietro <a href="../home.php" style="color: #5627FF;">Home</a></p>
                     </div>
                 </div>
             </div>
