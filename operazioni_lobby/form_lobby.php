@@ -1,6 +1,6 @@
 <?php
  session_start();
- include("connessione_db.inc");
+ include("../connessione_db.inc");
 
 ?>
 
