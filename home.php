@@ -17,6 +17,9 @@
         ?>
         <h3>Qui vanno i vari link</h3>
         <a href="logout.php">Logout</a>
+        <br>
         <a href="operazioni_lobby/form_lobby.php">Form Lobby</a>
+        <br>
+        <a href="operazioni_lobby/visualizza_lobby_nuove.php">Nuove Lobby</a>
     </body>
 </html>
