@@ -20,21 +20,23 @@
         header("Location: form_lobby.php?err_msg_code=2");
     }
 
-    //Controlli sulla data QUI CI SONO DEI BUG MI HA FATTO INSERIRE UNA LOBBY 25 GIORNI NEL FUTURO
+    //Controlli sulla data
     date_default_timezone_set("Europe/Rome");
     $data_corrente = strtotime(date("Y-m-d"));
 
     $differenza_data = $data_programmata - $data_corrente;
-    $diff_in_giorni = $differenza_data / (60 * 60 * 24);
+    $diff_in_giorni = round($differenza_data / (60 * 60 * 24));
 
     if($diff_in_giorni<0){
         header("Location: form_lobby.php?err_msg_code=3");
+        exit();
     }
     if($diff_in_giorni>7){
         header("Location: form_lobby.php?err_msg_code=4");
+        exit();
     }
 
-    //Controlli sull'orario NON ANCORA TESTATO
+    //Controlli sull'orario
     $ora_fine_num = strtotime($ora_fine);
     $ora_inizio_num = strtotime($ora_inizio);
 
@@ -42,9 +44,11 @@
         $ora_corrente = time();
 
         $differenza_orario_corrente = $ora_inizio_num-$ora_corrente;
+        $diff_corrente_minuti = $differenza_orario_corrente / 60;
         
-        if($diff_orario_minuti<0){
+        if($diff_corrente_minuti<0){
             header("Location: form_lobby.php?err_msg_code=5");
+            exit();
         }
     }
 
@@ -53,10 +57,12 @@
 
     if($diff_orario_minuti<0){
         header("Location: form_lobby.php?err_msg_code=6");
+        exit();
     }
 
     if($diff_orario_minuti<10){
         header("Location: form_lobby.php?err_msg_code=7");
+        exit();
     }
 
     $email = $_SESSION['email_utente'];
