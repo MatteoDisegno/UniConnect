@@ -12,12 +12,14 @@
     $ora_inizio = $_POST['ora_inizio'];
     $ora_fine = $_POST['ora_fine'];
 
-    //Controlli sulla capienza (sebbene il ho messo gli stessi limiti nel form_lobby.php)
+    //Controlli sulla capienza (sebbene ci sono gli stessi limiti nel form_lobby.php)
     if($capienza<5){
         header("Location: form_lobby.php?err_msg_code=1");
+        exit();
     }
     if($capienza>50){
         header("Location: form_lobby.php?err_msg_code=2");
+        exit();
     }
 
     //Controlli sulla data
