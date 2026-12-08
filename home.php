@@ -23,5 +23,7 @@
         <a href="operazioni_lobby/visualizza_lobby_nuove.php">Nuove Lobby</a>
         <br>
         <a href="operazioni_lobby/visualizza_lobby_partecipate.php">Lobby partecipate</a>
+        <br>
+        <a href="operazioni_lobby/visualizza_lobby_scadute.php">Cronologia Lobby</a>
     </body>
 </html>

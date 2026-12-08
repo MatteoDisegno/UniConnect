@@ -38,7 +38,7 @@
                             )
                     GROUP BY id_lobby;
 
-                    Estrai le informazione delle lobby valide a cui non partecipa l'utente
+                    Estrai le informazione delle lobby valide a cui partecipa l'utente
                     e conta quante persone partecipano alle stesse.
 
             */
@@ -49,7 +49,7 @@
                 FROM lobby JOIN partecipazioni ON lobby.id_lobby=partecipazioni.id_lobby
                 WHERE lobby.id_lobby IN (
                         SELECT id_lobby FROM `lobby` 
-                        WHERE data>CURRENT_DATE OR (data=CURRENT_DATE AND ora_fine<CURRENT_TIME)
+                        WHERE data>CURRENT_DATE OR (data=CURRENT_DATE AND ora_fine>CURRENT_TIME)
                         )
                     AND lobby.id_lobby IN (
                         SELECT id_lobby FROM partecipazioni
