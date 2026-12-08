@@ -98,12 +98,9 @@
                             <br>
                             <h5>Data: $data</h5>
                             <br>
-                            <h5>Dalle $ora_inizio alle $ora_fine</h5>
-                            <form action='iscrizione_lobby.php' method='post'>
-                                <input type='hidden' name='id_lobby_scelta' value=$id_lobby>
-                                <button type='submit' class='btn btn-primary'>Invia</button>
-                            </form>
-                        </div>
+                            <h5>Dalle $ora_inizio alle $ora_fine</h5>"
+                            . $string_form .
+                        "</div>
                     ";
                     echo $string_lobby;
                 }
