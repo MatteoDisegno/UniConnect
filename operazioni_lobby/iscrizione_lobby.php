@@ -10,6 +10,7 @@
     /*
     Bisogna rifare tutti i controlli se la lobby selezionata è idonea
     Oppure se l'utente ha raggiunto il limite o stanno questionari di fare
+    magari li aggiungo quando siamo arrivati ai questionari
     */
     $id_lobby_scelta = $_POST["id_lobby_scelta"];
     $email_utente = $_SESSION['email_utente'];

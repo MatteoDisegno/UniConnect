@@ -21,5 +21,7 @@
         <a href="operazioni_lobby/form_lobby.php">Form Lobby</a>
         <br>
         <a href="operazioni_lobby/visualizza_lobby_nuove.php">Nuove Lobby</a>
+        <br>
+        <a href="operazioni_lobby/visualizza_lobby_partecipate.php">Lobby partecipate</a>
     </body>
 </html>
