@@ -1,6 +1,7 @@
 <html>
     <head>
         <title>Lobby nuove</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">  </head>
     </head>
     <body>
         <h1>Lobby nuove in programma! WOOOOOOOOOOOOH</h1>
@@ -72,6 +73,17 @@
                     $ora_fine = $row['ora_fine'];
                     $num_partecipanti = $row['COUNT(*)'];
 
+
+                    if($num_partecipanti>=$capienza){
+                        $string_button = "<button type='submit' class='btn btn-primary' disabled>Invia</button>";
+                    }else{
+                        $string_button = "<button type='submit' class='btn btn-primary'>Invia</button>";                                
+                    }          
+                    
+                    $string_form = "<form action='iscrizione_lobby.php' method='post'>
+                                <input type='hidden' name='id_lobby_scelta' value=$id_lobby>"
+                                . $string_button . "</form>";
+
                     $string_lobby = "
                         <div background-color=lightblue>
                             <h3>$titolo</h3>
@@ -87,6 +99,10 @@
                             <h5>Data: $data</h5>
                             <br>
                             <h5>Dalle $ora_inizio alle $ora_fine</h5>
+                            <form action='iscrizione_lobby.php' method='post'>
+                                <input type='hidden' name='id_lobby_scelta' value=$id_lobby>
+                                <button type='submit' class='btn btn-primary'>Invia</button>
+                            </form>
                         </div>
                     ";
                     echo $string_lobby;
