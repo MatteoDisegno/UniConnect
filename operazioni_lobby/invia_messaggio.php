@@ -11,6 +11,20 @@
     $testo = $_POST['testo_messaggio'];
     $id_lobby = $_SESSION['id_lobby_chat'];
 
+    //Controllo sel'utente è iscritto alla Lobby a cui vuole mandare il messaggio
+    //e se la lobby è scaduta o no
+    $sql_controllo = "
+        SELECT lobby.id_lobby
+        FROM lobby JOIN partecipazioni ON lobby.id_lobby=partecipazioni.id_lobby
+        WHERE email='$email_utente' AND (data>CURRENT_DATE OR (data=CURRENT_DATE AND ora_fine>CURRENT_TIME));
+    ";
+
+    $result=$conn->query($sql_controllo);
+    if($result->num_rows<=0){
+        header("Location: visualizza_lobby_partecipate.php?msg_err_code=100");
+        exit();
+    }
+
     $sql = "
         INSERT INTO `messaggio`(`testo`, `data_invio`, `ora_invio`, `email`, `id_lobby`) 
         VALUES ('$testo',CURRENT_DATE,CURRENT_TIME,'$email_utente','$id_lobby');
