@@ -29,22 +29,33 @@
 
             $sql = "
                 SELECT testo,data_invio,ora_invio,nome,cognome,utente.email
-                FROM messaggio JOIN utente ON messaggio.email=utente.email
+                FROM messaggio LEFT JOIN utente ON messaggio.email=utente.email
                 WHERE id_lobby = '$id_lobby_chat'
                 ORDER BY data_invio ASC, ora_invio ASC;
             ";
+
+            //echo $sql;
 
             $result = $conn->query($sql);
             $messaggio_html = "";
 
             if($result->num_rows>0){
                 foreach($result as $row){
+                    $email = $row['email'];
+
+                    if(is_null($email)){
+                        $email = "";
+                        $nome = "[ Utente Eliminato ]";
+                        $cognome = "";
+                    }else{
+                        $nome = $row['nome'];
+                        $cognome = $row['cognome'];
+                    }
+                    
                     $testo = $row['testo'];
                     $data_invio = $row['data_invio'];
-                    $ora_invio = $row['ora_invio'];
-                    $nome = $row['nome'];
-                    $cognome = $row['cognome'];
-                    $email = $row['email'];
+                    $ora_invio = $row['ora_invio'];                                    
+
                     if($email == $_SESSION['email_utente']){
                         $messaggio_html = "
                             <div align='right' class='container message_div_user'>
