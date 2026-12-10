@@ -19,8 +19,8 @@
         
         $email = $_SESSION['email_utente'];
         $sql = "SELECT * FROM utente WHERE email='$email'";
-        $result = $conn->query($sql);
-        $row = mysqli_fetch_array($result);
+        $conn = $conn->query($sql);
+        $row = mysqli_fetch_array($conn);
         $nome = $_SESSION['nome_utente'];
         $cognome = $_SESSION['cognome_utente'];
         $eta = $row['eta'];
@@ -78,7 +78,7 @@
         <tr>
             <td>
                 <button type="reset" class="btn btn-secondary">Reset</button>
-                <button type="submit" class="btn btn-warning">Modifica</button>
+                <button type="submit" class="btn btn-success">Invia</button>
             </td>
             <td>
                 <div align="right">
