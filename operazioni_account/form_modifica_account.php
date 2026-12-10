@@ -6,7 +6,7 @@
 ?>
 <html>
    <head>
-    <title>Modifica</title> 
+    <title>Modifica dati</title> 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">  
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   </head>
@@ -14,11 +14,6 @@
       <h3><div align="center">Modifica i tuoi dati personali</div></h3>
       
       <?php
-        if(isset($_GET["msg"])){
-            echo "<div align='center'>";
-            echo "<h3 color='red'>" . $_GET["msg"] . "</h3>";
-            echo "</div>";
-        }
         
         include("../connessione_db.inc");
         
@@ -68,7 +63,17 @@
          <label for="corso">Corso di studi</label>
          <input type="text" class="form-control" name="corso" placeholder="Inserire corso di studi" value="<?php echo $corso;?>" required>
       </div>
-
+     <?php
+        if(isset($_GET["msg"])){
+            $contenuto = $_GET["msg"];
+            $messaggio = "
+            <div class='alert alert-danger mx-auto mt-3 text-center' role='alert' style='width: fit-content; max-width: 90%;'>
+                <i class='bi bi-exclamation-triangle-fill me-2'></i>$contenuto
+            </div>
+            ";
+            echo $messaggio;
+        }
+      ?> 
     <table width="100%">
         <tr>
             <td>
@@ -77,7 +82,7 @@
             </td>
             <td>
                 <div align="right">
-                    <a class="btn btn-danger" href="home.php">Torna indietro</a>
+                    <a class="btn btn-danger" href="../home.php">Torna indietro</a>
                 </div>
             </td>
         </tr>

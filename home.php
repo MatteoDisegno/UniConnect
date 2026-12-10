@@ -15,6 +15,7 @@
             ";
         ?>
         <h3>Qui vanno i vari link</h3>
+        <a href="operazioni_account/form_modifica_account.php">Modifica Account</a>
         <a href="logout.php">Logout</a>
     </body>
 </html>
