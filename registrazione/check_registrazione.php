@@ -5,6 +5,7 @@
     include("../connessione_db.inc");
 
     $email = $_POST["email"];
+    $password = $_POST["password"];
 
     /*
         TO DO: SANITIZZAZIONE QUERY SQL
@@ -19,6 +20,16 @@
         header("Location: form_registrazione.php?err_msg=" . $msg);
     }else{
         //EMAIL NON PRESENTE NEL DB
+        $uppercase = preg_match('@[A-Z]@', $password);
+        $lowercase = preg_match('@[a-z]@', $password);
+        $number    = preg_match('@[0-9]@', $password);
+        $specialChars = preg_match('@[^\w]@', $password);
+
+        if(!$uppercase || !$lowercase || !$number || !$specialChars || strlen($password) < 8) {
+            $msg = "La password non è abbastanza forte";
+            header('Location: form_registrazione.php?msg='.$msg);
+            exit;
+        }
         $_SESSION["email_reg"] = $email;
         $_SESSION["password_reg"] = $_POST["password"];
         $_SESSION["nome_reg"] = $_POST["nome"];
