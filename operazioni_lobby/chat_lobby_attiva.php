@@ -1,11 +1,19 @@
 <html>
     <head>
         <title>Chat Lobby attiva</title>
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">  </head>
+
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous" /> 
+        <link rel="stylesheet" href="stile_chat.css" />
+        <script>
+            function set_scroll_bar(){
+                var chatHistory = document.getElementById("chat");
+                chatHistory.scrollTop = chatHistory.scrollHeight;
+            }
+        </script>
     </head>
-    <body>
+    <body onload="set_scroll_bar();">
         <h1>Chat Lobby attiva</h1>
-        <div class='container' style='width=100%'>
+        <div class='container chat' id='chat'>
         <?php
             include("../check_login.inc");
             include("../connessione_db.inc");
@@ -23,7 +31,7 @@
                 SELECT testo,data_invio,ora_invio,nome,cognome,utente.email
                 FROM messaggio JOIN utente ON messaggio.email=utente.email
                 WHERE id_lobby = '$id_lobby_chat'
-                ORDER BY data_invio DESC, ora_invio DESC;
+                ORDER BY data_invio ASC, ora_invio ASC;
             ";
 
             $result = $conn->query($sql);
@@ -39,17 +47,17 @@
                     $email = $row['email'];
                     if($email == $_SESSION['email_utente']){
                         $messaggio_html = "
-                            <div align='right' class='container'>
+                            <div align='right' class='container message_div_user'>
                                 <h5>$nome $cognome</h5>
-                                <h5 style='color:MediumSeaGreen'>$testo</h5>
+                                <h5 class='message_cont_user'>$testo</h5>
                                 <p>$data_invio | $ora_invio</p>
                             </div>
                         ";
                     }else{
                         $messaggio_html = "
-                            <div align='left' class='container'>
+                            <div align='left' class='container message_div_friend'>
                                 <h5>$nome $cognome $email</h5>
-                                <h5 style='color:Gray'>$testo</h5>
+                                <h5 class='message_cont_friend'>$testo</h5>
                                 <p>$data_invio | $ora_invio</p>
                             </div>
                         ";
