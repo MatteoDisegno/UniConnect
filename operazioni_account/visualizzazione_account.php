@@ -15,20 +15,8 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">  
   </head>
   
-  <body>
-    <h2><div align="center">Visualizzazione dati</div></h2>
-    <table class="table">
-      <thead>
-       <tr>
-        <td>Email</td>
-        <td>Nome</td>
-        <td>Cognome</td>
-        <td>Età</td>
-        <td>Corso di Studi</td>
-       </tr>
-      </thead>
-      <tbody>   
-    
+  <body class="bg-light">
+
     <?php        
      $email = $_SESSION["email_utente"];
 
@@ -41,19 +29,51 @@
      $eta = $row['eta'];
      $corso = $row['corso'];
     ?>
-    <tr>     
-      <td><?php echo $email; ?></td>     
-      <td><?php echo $nome; ?></td>   
-      <td><?php echo $cognome; ?></td>   
-      <td><?php echo $eta; ?></td> 
-      <td><?php echo $corso; ?></td>                                          
-    </tr>       
-      </tbody>   
-    </table>
-      
-    <a class="btn btn-secondary" style="font-size:15px;" href="../home.php" role="button">Torna indietro</a>
-    <a class="btn btn-warning" style="font-size:15px;" href="form_modifica_account.php" role="button">Modifica</a>
-    <a class="btn btn-danger" style="font-size:15px;" href="avviso_elimina_account.php" role="button">Elimina</a>
+
+    <div class="container py-5">
+      <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6">
+
+          <div class="card shadow-sm">
+            <div class="card-header text-center">
+              <h4 class="mb-0"><i class="bi bi-person-circle"></i> Visualizzazione dati</h4>
+            </div>
+
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item d-flex justify-content-between">
+                <span class="fw-bold">Email</span>
+                <span><?php echo $email; ?></span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between">
+                <span class="fw-bold">Nome</span>
+                <span><?php echo $nome; ?></span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between">
+                <span class="fw-bold">Cognome</span>
+                <span><?php echo $cognome; ?></span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between">
+                <span class="fw-bold">Età</span>
+                <span><?php echo $eta; ?></span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between">
+                <span class="fw-bold">Corso di Studi</span>
+                <span><?php echo $corso; ?></span>
+              </li>
+            </ul>
+
+            <div class="card-footer d-flex justify-content-between">
+              <a class="btn btn-secondary" style="font-size:15px;" href="../home.php" role="button">Torna indietro</a>
+              <div>
+                <a class="btn btn-warning" style="font-size:15px;" href="form_modifica_account.php" role="button">Modifica</a>
+                <a class="btn btn-danger" style="font-size:15px;" href="avviso_elimina_account.php" role="button">Elimina</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
   </body>
 
 </html>
