@@ -6,6 +6,7 @@
 
     $email = $_POST["email"];
     $password = $_POST["password"];
+    $eta = $_POST["eta"];
 
     /*
         TO DO: SANITIZZAZIONE QUERY SQL
@@ -19,6 +20,13 @@
         $msg = urlencode("Indirizzo email già in uso, cambia indirizzo o torna indietro e procedi con il login!");
         header("Location: form_registrazione.php?err_msg=" . $msg);
     }else{
+
+       //CONTROLLO ETA'
+       if($eta <= 0) {
+         $msg = "Inserire età valida";
+         header('Location: form_registrazione.php?msg='.$msg);
+         exit;
+       }
         //EMAIL NON PRESENTE NEL DB
         $uppercase = preg_match('@[A-Z]@', $password);
         $lowercase = preg_match('@[a-z]@', $password);
