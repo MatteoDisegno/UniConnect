@@ -88,6 +88,41 @@
                             <br>
                             <h5>Dalle $ora_inizio alle $ora_fine</h5>
                             <br>
+                    ";
+
+                    $sql = "
+                        SELECT id_questionario,valutazione
+                        FROM questionario
+                        WHERE email='$email' AND id_lobby='$id_lobby';
+                    ";
+
+                    $result=$conn->query($sql);
+
+                    if($result->num_rows>0){
+                        //Questionario già compilato
+                        $row = mysqli_fetch_array($result);
+                        $valutazione_presente = $row['valutazione'];
+                        $string_lobby = $string_lobby .  "
+                            <form method='post'>
+                                <h5>Lobby valutata</h5>
+                                <input type='number' class='form-control' value='$valutazione_presente' disabled>
+                                <button type='submit' class='btn btn-primary' disabled>Compilato</button>
+                            </form>";
+
+                    }else{
+                        //Questionario non compilato
+                        $string_lobby = $string_lobby .  "
+                            <form action='inserisci_questionario.php' method='post'>
+                                <h5>Valuta l'esperienza della Lobby</h5>
+                                <label for='valutazione'>1-5</label>
+                                <input type='number' class='form-control' min='1' max='5' name='valutazione' required>
+                                <input type='hidden' name='id_lobby_scelta' value=$id_lobby>
+                                <button type='submit' class='btn btn-primary'>Invia</button>
+                            </form>";
+                    }
+
+
+                    $string_lobby = $string_lobby . "
                             <form action='mostra_partecipanti.php' method='post'>
                                 <input type='hidden' name='id_lobby_scelta' value=$id_lobby>
                                 <button type='submit' class='btn btn-primary'>Mostra partecipanti</button>
@@ -106,6 +141,6 @@
 
         ?>
         <br>
-        <a href="../home.php">Torna indietro</a>
+        <a class="btn btn-danger" href="../home.php">Torna indietro</a>
     </body>
 </html>
