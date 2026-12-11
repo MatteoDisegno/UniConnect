@@ -26,6 +26,19 @@
          <input type="text" class="form-control" name="email" placeholder="Inserire indirizzo e-mail" required>
       </div>
 
+      <?php
+      //TO DO: aggiustare TUTTA la grafica
+         if(isset($_GET["err_msg"])){
+               $contenuto = $_GET["err_msg"];
+               $messaggio = "
+               <div class='alert alert-danger mt-3 text-center d-flex align-items-center justify-content-center' role='alert' style='width: fit-content; max-width: 90%;'>
+                  <i class='bi bi-exclamation-triangle-fill me-2'></i>$contenuto
+               </div>
+               ";
+               echo $messaggio;
+         }
+      ?>
+
       <div class="form-group">
          <label for="password">Password</label>
          <input type="password" class="form-control" name="password" id="password" placeholder="Inserire password" required>
@@ -34,6 +47,19 @@
          </div>
          <input type="checkbox" onclick="showPassword()">Mostra password
       </div>
+
+      <?php
+      //TO DO: aggiustare TUTTA la grafica
+         if(isset($_GET["msg"])){
+               $contenuto = $_GET["msg"];
+               $messaggio = "
+               <div class='alert alert-danger mt-3 text-center d-flex align-items-center justify-content-center' role='alert' style='width: fit-content; max-width: 90%;'>
+                  <i class='bi bi-exclamation-triangle-fill me-2'></i>$contenuto
+               </div>
+               ";
+               echo $messaggio;
+         }
+      ?>
 
       <div class="form-group">
          <label for="nome">Nome</label>
@@ -54,19 +80,6 @@
          <label for="corso">Corso di studi</label>
          <input type="text" class="form-control" name="corso" placeholder="Inserire corso di studi" required>
       </div>
-
-      <?php
-      //TO DO: aggiustare TUTTA la grafica
-         if(isset($_GET["msg"])){
-               $contenuto = $_GET["msg"];
-               $messaggio = "
-               <div class='alert alert-danger mt-3 text-center d-flex align-items-center justify-content-center' role='alert' style='width: fit-content; max-width: 90%;'>
-                  <i class='bi bi-exclamation-triangle-fill me-2'></i>$contenuto
-               </div>
-               ";
-               echo $messaggio;
-         }
-      ?>
     
       <table width="100%">
         <tr>
