@@ -21,7 +21,7 @@
 
     $result=$conn->query($sql_controllo);
     if($result->num_rows<=0){
-        header("Location: visualizza_lobby_partecipate.php?msg_err_code=100");
+        header("Location: pagina_errore.php?err_msg_code=1");
         exit();
     }
 

@@ -1,0 +1,35 @@
+<html>
+    <head>
+        <title>Avviso errore</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous" /> 
+    </head>
+    <body>
+        <?php
+            if(isset($_GET["err_msg_code"])){
+                $codice = $_GET["err_msg_code"];
+                switch($codice){
+                case 1:
+                    $contenuto = "Tentativo illegale di inserzione di un messaggio ad una Lobby a cui non partecipi";
+                    break;
+                case 2:
+                    $contenuto = "Tentativo illegale di visualizzazione degli utenti di una Lobby a cui non partecipi";
+                    break;
+                case 3:
+                    $contenuto = "Tentativo illegale di visualizzazione della chat di una Lobby a cui non partecipi";
+                    break;
+                default:
+                    $contenuto = "Qualcosa è andato storto!";
+                }
+                $messaggio = "
+                <div class='alert alert-danger mt-3 text-center d-flex align-items-center justify-content-center' role='alert' style='width: fit-content; max-width: 90%;'>
+                <i class='bi bi-exclamation-triangle-fill me-2'></i>$contenuto
+                </div>
+                ";
+                echo $messaggio;
+            }else{
+                header("Location: ../home.php");
+            }
+        ?>
+        <a class="btn btn-warning" align="center" href="../home.php">Torna all home</a>
+    </body>
+</html>
