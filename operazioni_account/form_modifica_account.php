@@ -36,14 +36,6 @@
          <input type="text" class="form-control" name="email" placeholder="Inserire indirizzo e-mail" value="<?php echo $email;?>" disabled>
       </div>
 
-    <div class="form-group">
-         <label for="password">Password</label>
-         <input type="password" class="form-control" name="password" id="password" placeholder="Inserire password" value="<?php echo $password;?>" required>
-         <small>La password deve avere almeno 8 caratteri, una lettere maiuscola ed una minuscola, un numero e un carattere speciale.</small>
-         <br>
-         <input type="checkbox" onclick="showPassword()">Mostra password
-       </div>
-
       <div class="form-group">
          <label for="nome">Nome</label>
          <input type="text" class="form-control" name="nome" placeholder="Inserire nome" value="<?php echo $nome;?>" required>
@@ -77,12 +69,12 @@
     <table width="100%">
         <tr>
             <td>
-                <button type="reset" class="btn btn-secondary">Reset</button>
+                <button type="reset" class="btn btn-light">Reset</button>
                 <button type="submit" class="btn btn-success">Invia</button>
             </td>
             <td>
                 <div align="right">
-                    <a class="btn btn-danger" href="../home.php">Torna indietro</a>
+                    <a class="btn btn-secondary" href="../home.php">Torna indietro</a>
                 </div>
             </td>
         </tr>
@@ -93,18 +85,4 @@
       </form>
       </div>
    </body>
-   <script>
-   function showPassword() {
-      var x = document.getElementById("password");
-      if (x.type === "password") {
-      x.type = "text";
-      } else {
-       x.type = "password";
-       }
-   }
-   
-   function infoPassword(){
-       alert("La password deve avere almeno 8 caratteri, una lettere maiuscola ed una minuscola, un numero e un carattere speciale");
-   }
-  </script>
 </html>

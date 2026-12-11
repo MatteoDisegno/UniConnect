@@ -1,0 +1,59 @@
+<?php
+
+if(session_status()==PHP_SESSION_NONE){
+  session_start();
+}
+include("../check_login.inc");
+include("../connessione_db.inc");
+
+$email = $_SESSION['email_utente'];
+
+$password_attuale =  $conn ->real_escape_string($_POST['password_attuale']);
+$hashed_password_attuale = hash('sha256',$password_attuale);
+
+$sql = "SELECT * FROM utente WHERE email= '$email'";
+$result = $conn->query($sql);
+$row = $result->fetch_assoc();
+
+$pw = $row['password'];
+
+if(strcmp($hashed_password_attuale, $pw) != 0){
+    $msg = "Password errata";
+    header('Location: form_cambio_password.php?msg='.$msg);
+    exit;
+}
+
+$password = $conn ->real_escape_string($_POST['password']);
+$password_ripetuta = $conn ->real_escape_string($_POST['password_ripetuta']);
+
+
+
+$uppercase = preg_match('@[A-Z]@', $password);
+$lowercase = preg_match('@[a-z]@', $password);
+$number    = preg_match('@[0-9]@', $password);
+$specialChars = preg_match('@[^\w]@', $password);
+
+if(strcmp($password,$password_ripetuta) != 0){
+    $msg = "Errore nella Conferma Password";
+    header('Location: form_cambio_password.php?msg='.$msg);
+    exit;
+}
+
+if(!$uppercase || !$lowercase || !$number || !$specialChars || strlen($password) < 8) {
+    $msg = "La password non è abbastanza forte";
+    header('Location: form_cambio_password.php?msg='.$msg);
+    exit;
+}
+
+
+
+$hashed_password = hash('sha256',$password);
+
+$sql = "UPDATE utente SET password='$hashed_password' WHERE email='$email';";
+
+$conn->query($sql);
+
+
+header("Location: ../home.php");
+
+?>

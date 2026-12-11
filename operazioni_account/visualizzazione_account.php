@@ -32,7 +32,7 @@
 
     <div class="container py-5">
       <div class="row justify-content-center">
-        <div class="col-12 col-md-8 col-lg-6">
+        <div class="col-12 col-md-10 col-lg-8">
 
           <div class="card shadow-sm">
             <div class="card-header text-center">
@@ -65,6 +65,7 @@
             <div class="card-footer d-flex justify-content-between">
               <a class="btn btn-secondary" style="font-size:15px;" href="../home.php" role="button">Torna indietro</a>
               <div>
+                <a class="btn btn-primary" style="font-size:15px;" href="form_cambio_password.php" role="button">Cambia Password</a> 
                 <a class="btn btn-warning" style="font-size:15px;" href="form_modifica_account.php" role="button">Modifica</a>
                 <a class="btn btn-danger" style="font-size:15px;" href="avviso_elimina_account.php" role="button">Elimina</a>
               </div>
