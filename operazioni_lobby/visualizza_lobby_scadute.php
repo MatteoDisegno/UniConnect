@@ -88,6 +88,10 @@
                             <br>
                             <h5>Dalle $ora_inizio alle $ora_fine</h5>
                             <br>
+                            <form action='mostra_partecipanti.php' method='post'>
+                                <input type='hidden' name='id_lobby_scelta' value=$id_lobby>
+                                <button type='submit' class='btn btn-primary'>Mostra partecipanti</button>
+                            </form>
                             <form action='chat_lobby.php' method='post'>
                                 <input type='hidden' name='id_lobby_scelta' value=$id_lobby>
                                 <button type='submit' class='btn btn-primary'>Chat Lobby archiviata</button>

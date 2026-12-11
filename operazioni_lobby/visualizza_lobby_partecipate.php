@@ -1,3 +1,58 @@
+<?php
+    include("../check_login.inc");
+    include("../connessione_db.inc");
+
+    /*
+        DESCRIZIONE QUERY
+
+        [1]
+            SELECT id_lobby FROM `lobby` 
+            WHERE data>CURRENT_DATE OR (data=CURRENT_DATE AND ora_fine<CURRENT_TIME)
+
+            Seleziona le Lobby non ancora scadute
+            Non mostra le lobby programmate per oggi se sono già iniziate.
+
+        [2]
+
+            SELECT id_lobby FROM partecipazioni
+            WHERE email='$email'
+
+            Lobby in cui l'utente corrente partecipa
+
+        [3]
+            SELECT lobby.id_lobby,titolo,descrizione,categoria,capienza,luogo,data,ora_inizio,ora_fine,COUNT(*) 
+            FROM lobby JOIN partecipazioni ON lobby.id_lobby=partecipazioni.id_lobby
+            WHERE lobby.id_lobby IN (
+                    [1]
+                    )
+                AND lobby.id_lobby NOT IN (
+                    [2]
+                    )
+            GROUP BY id_lobby;
+
+            Estrai le informazione delle lobby valide a cui partecipa l'utente
+            e conta quante persone partecipano alle stesse.
+
+    */
+    $email = $_SESSION['email_utente'];
+
+    $sql = "
+        SELECT lobby.id_lobby,titolo,descrizione,categoria,capienza,luogo,data,ora_inizio,ora_fine,COUNT(*) 
+        FROM lobby JOIN partecipazioni ON lobby.id_lobby=partecipazioni.id_lobby
+        WHERE lobby.id_lobby IN (
+                SELECT id_lobby FROM `lobby` 
+                WHERE data>CURRENT_DATE OR (data=CURRENT_DATE AND ora_fine>CURRENT_TIME)
+                )
+            AND lobby.id_lobby IN (
+                SELECT id_lobby FROM partecipazioni
+                WHERE email='$email'
+                )
+        GROUP BY id_lobby;
+    ";
+
+    $result = $conn->query($sql);
+?>
+
 <html>
     <head>
         <title>Lobby partecipate</title>
@@ -7,60 +62,7 @@
         <h1>Lobby a cui partecipi</h1>
 
         <?php
-            include("../check_login.inc");
-            include("../connessione_db.inc");
-
-            
-
-            /*
-                DESCRIZIONE QUERY
-
-                [1]
-                    SELECT id_lobby FROM `lobby` 
-                    WHERE data>CURRENT_DATE OR (data=CURRENT_DATE AND ora_fine<CURRENT_TIME)
-
-                    Seleziona le Lobby non ancora scadute
-                    Non mostra le lobby programmate per oggi se sono già iniziate.
-
-                [2]
-
-                    SELECT id_lobby FROM partecipazioni
-                    WHERE email='$email'
-
-                    Lobby in cui l'utente corrente partecipa
-
-                [3]
-                    SELECT lobby.id_lobby,titolo,descrizione,categoria,capienza,luogo,data,ora_inizio,ora_fine,COUNT(*) 
-                    FROM lobby JOIN partecipazioni ON lobby.id_lobby=partecipazioni.id_lobby
-                    WHERE lobby.id_lobby IN (
-                            [1]
-                            )
-                        AND lobby.id_lobby NOT IN (
-                            [2]
-                            )
-                    GROUP BY id_lobby;
-
-                    Estrai le informazione delle lobby valide a cui partecipa l'utente
-                    e conta quante persone partecipano alle stesse.
-
-            */
-            $email = $_SESSION['email_utente'];
-
-            $sql = "
-                SELECT lobby.id_lobby,titolo,descrizione,categoria,capienza,luogo,data,ora_inizio,ora_fine,COUNT(*) 
-                FROM lobby JOIN partecipazioni ON lobby.id_lobby=partecipazioni.id_lobby
-                WHERE lobby.id_lobby IN (
-                        SELECT id_lobby FROM `lobby` 
-                        WHERE data>CURRENT_DATE OR (data=CURRENT_DATE AND ora_fine>CURRENT_TIME)
-                        )
-                    AND lobby.id_lobby IN (
-                        SELECT id_lobby FROM partecipazioni
-                        WHERE email='$email'
-                        )
-                GROUP BY id_lobby;
-            ";
-
-            $result = $conn->query($sql);
+        
 
             if($result->num_rows>0){
                 foreach($result as $row){
@@ -91,6 +93,10 @@
                             <br>
                             <h5>Dalle $ora_inizio alle $ora_fine</h5>
                             <br>
+                            <form action='mostra_partecipanti.php' method='post'>
+                                <input type='hidden' name='id_lobby_scelta' value=$id_lobby>
+                                <button type='submit' class='btn btn-primary'>Mostra partecipanti</button>
+                            </form>
                             <form action='chat_lobby.php' method='post'>
                                 <input type='hidden' name='id_lobby_scelta' value=$id_lobby>
                                 <button type='submit' class='btn btn-primary'>Chat Lobby</button>
