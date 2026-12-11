@@ -10,6 +10,8 @@
             include("../check_login.inc");
             include("../connessione_db.inc");
 
+            
+
             /*
                 DESCRIZIONE QUERY
 
@@ -89,7 +91,7 @@
                             <br>
                             <h5>Dalle $ora_inizio alle $ora_fine</h5>
                             <br>
-                            <form action='chat_lobby_attiva.php' method='post'>
+                            <form action='chat_lobby.php' method='post'>
                                 <input type='hidden' name='id_lobby_scelta' value=$id_lobby>
                                 <button type='submit' class='btn btn-primary'>Chat Lobby</button>
                             </form>

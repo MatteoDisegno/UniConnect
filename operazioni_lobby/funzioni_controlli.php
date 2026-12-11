@@ -9,6 +9,7 @@
      * 
      * @param Email $email_utente L'email dell'utente di cui si vuole sapere il numero di lobby a cui partecipa
      * @author Matteo Disegno <m.disegno@studenti.poliba.it>
+     * @return num_partecipazioni
      */
     function num_lobby_attive_utente($email_utente){
         $sql = "
@@ -30,6 +31,7 @@
      * 
      * @param Email $email_utente L'email dell'utente di cui si vuole sapere il numero di questionari non compilati
      * @author Matteo Disegno <m.disegno@studenti.poliba.it>
+     * @return num_questionari
      */
     function num_questionari_utente($email_utente){
         $sql = "            
