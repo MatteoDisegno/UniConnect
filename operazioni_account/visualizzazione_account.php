@@ -65,9 +65,9 @@
             <div class="card-footer d-flex justify-content-between">
               <a class="btn btn-secondary" style="font-size:15px;" href="../home.php" role="button">Torna indietro</a>
               <div>
-                <a class="btn btn-primary" style="font-size:15px;" href="form_cambio_password.php" role="button">Cambia Password</a> 
-                <a class="btn btn-warning" style="font-size:15px;" href="form_modifica_account.php" role="button">Modifica</a>
-                <a class="btn btn-danger" style="font-size:15px;" href="avviso_elimina_account.php" role="button">Elimina</a>
+                <a class="btn btn-info" style="font-size:15px;" href="form_cambio_password.php" role="button">Cambia Password</a> 
+                <a class="btn btn-warning" style="font-size:15px;" href="form_modifica_account.php" role="button">Modifica Account</a>
+                <a class="btn btn-danger" style="font-size:15px;" href="avviso_elimina_account.php" role="button">Elimina Account</a>
               </div>
             </div>
           </div>

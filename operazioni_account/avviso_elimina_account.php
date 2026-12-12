@@ -28,7 +28,7 @@
                         <a class="btn btn-primary" role="button" href="eliminazione_account.php">Cancella l'account</a>
                     </td>
                     <td align = center width = "50%"> 
-                        <a class="btn btn-primary" role="button" href="../home.php">Annulla</a>
+                        <a class="btn btn-primary" role="button" href="visualizzazione_account.php">Annulla</a>
                     </td>
                 </tr>
             </tbody>

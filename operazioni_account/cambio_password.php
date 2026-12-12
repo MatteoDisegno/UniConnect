@@ -31,7 +31,7 @@ $password_ripetuta = $conn ->real_escape_string($_POST['password_ripetuta']);
 $uppercase = preg_match('@[A-Z]@', $password);
 $lowercase = preg_match('@[a-z]@', $password);
 $number    = preg_match('@[0-9]@', $password);
-$specialChars = preg_match('@[^\w]@', $password);
+$specialChars = preg_match('@[^\w]|_@', $password);
 
 if(strcmp($password,$password_ripetuta) != 0){
     $msg = "Errore nella Conferma Password";

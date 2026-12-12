@@ -74,7 +74,7 @@
             </td>
             <td>
                 <div align="right">
-                    <a class="btn btn-secondary" href="../home.php">Torna indietro</a>
+                    <a class="btn btn-secondary" href="visualizzazione_account.php">Torna indietro</a>
                 </div>
             </td>
         </tr>
