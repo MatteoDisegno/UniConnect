@@ -1,16 +1,31 @@
 <?php
     include("../check_login.inc");
     include("../connessione_db.inc");
+    include("funzioni_controlli.php");
 
-    $titolo = $_POST['titolo'];
-    $descrizione = $_POST['descrizione'];
-    $capienza = $_POST['capienza'];
-    $categoria = $_POST['categoria'];
-    $luogo = $_POST['luogo'];
-    $data = $_POST['data'];
+    $email = $_SESSION['email_utente'];
+
+    $num_lobby_attive = num_lobby_attive_utente($email_utente, $conn);
+    if($num_lobby_attive >= 3){
+        header("Location: ../home.php");
+        exit();
+    }
+
+    $num_questionari = num_questionari_utente($email_utente, $conn);
+    if($num_questionari > 0){
+        header("Location: visualizza_lobby_scadute.php");
+        exit();
+    }
+
+    $titolo = $conn->real_escape_string($_POST['titolo']);
+    $descrizione = $conn->real_escape_string($_POST['descrizione']);
+    $capienza = $conn->real_escape_string($_POST['capienza']);
+    $categoria = $conn->real_escape_string($_POST['categoria']);
+    $luogo = $conn->real_escape_string($_POST['luogo']);
+    $data = $conn->real_escape_string($_POST['data']);
     $data_programmata = strtotime($data);
-    $ora_inizio = $_POST['ora_inizio'];
-    $ora_fine = $_POST['ora_fine'];
+    $ora_inizio = $conn->real_escape_string($_POST['ora_inizio']);
+    $ora_fine = $conn->real_escape_string($_POST['ora_fine']);
 
     //Controlli sulla capienza (sebbene ci sono gli stessi limiti nel form_lobby.php)
     if($capienza<5){
@@ -66,8 +81,6 @@
         header("Location: form_lobby.php?err_msg_code=7");
         exit();
     }
-
-    $email = $_SESSION['email_utente'];
 
     //Inizialmente le prime due query erano unite e non funzionava
     //poi le ho separate e improvvisamente funziona???
