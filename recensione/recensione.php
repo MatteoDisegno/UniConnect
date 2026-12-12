@@ -1,9 +1,12 @@
-<?php 
- session_start();
+<?php
+    if(session_status()==PHP_SESSION_NONE){
+      session_start();
+    }
+    include("../check_login.inc");
+
 ?>
 
-<!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,7 +19,7 @@
             <div class="col-md-6">
                 <div class="card rounded-5">
                     <div class="card-header bg-primary text-white">
-                        Recensione
+                        Lascia una Recensione
                     </div>
                     <div class="card-body">
                         <form action="invio_recensione.php" method="post">
@@ -24,11 +27,12 @@
                                 <label for="recensione">Raccontaci la tua esperienza con il nostro sito!</label>
                                 <textarea class="form-control" name="recensione" id="improvement" rows="3"></textarea>
                             </div>
+                            <br>
                             <input type="submit" name="submit" value="Invia" class="btn btn-primary btn-block">
                         </form>
                     </div>
-                    <div class="card-footer">
-                        <p style="text-align: center;">Torna indietro <a href="../home.php" style="color: #5627FF;">Home</a></p>
+                    <div align="center" class="card-footer">
+                        <a class="btn btn-secondary" style="font-size:15px;" href="../home.php" role="button">Torna indietro</a>
                     </div>
                 </div>
             </div>
