@@ -1,6 +1,7 @@
 <?php
     include("../check_login.inc");
     include("../connessione_db.inc");
+    include("funzioni_controlli.php");
 
     if(!isset($_POST['testo_messaggio']) || !isset($_SESSION['id_lobby_chat'])){
         header("Location: ../home.php");
@@ -13,24 +14,26 @@
 
     //Controllo sel'utente è iscritto alla Lobby a cui vuole mandare il messaggio
     //e se la lobby è scaduta o no
-    $sql_controllo = "
-        SELECT lobby.id_lobby
-        FROM lobby JOIN partecipazioni ON lobby.id_lobby=partecipazioni.id_lobby
-        WHERE email='$email_utente' AND (data>CURRENT_DATE OR (data=CURRENT_DATE AND ora_fine>CURRENT_TIME));
-    ";
 
-    $result=$conn->query($sql_controllo);
-    if($result->num_rows<=0){
+    $iscritto = utente_iscritto_a_lobby($email_utente,$id_lobby,$conn);
+
+    if(!$iscritto){
         header("Location: pagina_errore.php?err_msg_code=1");
+        exit();
+    }
+
+    $scaduta = lobby_scaduta($id_lobby,$conn);
+
+    if($scaduta){
+        header("Location: pagina_errore.php?err_msg_code=7");
         exit();
     }
 
     $sql = "
         INSERT INTO `messaggio`(`testo`, `data_invio`, `ora_invio`, `email`, `id_lobby`) 
-        VALUES ('$testo',CURRENT_DATE,CURRENT_TIME,'$email_utente','$id_lobby');
+        VALUES (?,CURRENT_DATE,CURRENT_TIME,?,?);
     ";
-
-    $conn->query($sql);
+    $conn->execute_query($sql,[$testo,$email_utente,$id_lobby]);
 
     header("Location: chat_lobby.php");
 

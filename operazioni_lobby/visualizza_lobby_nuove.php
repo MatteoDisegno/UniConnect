@@ -46,7 +46,7 @@
 
             $sql = "
                 SELECT lobby.id_lobby,titolo,descrizione,categoria,capienza,luogo,data,ora_inizio,ora_fine,COUNT(*) 
-                FROM lobby JOIN partecipazioni ON lobby.id_lobby=partecipazioni.id_lobby
+                FROM lobby LEFT JOIN partecipazioni ON lobby.id_lobby=partecipazioni.id_lobby
                 WHERE lobby.id_lobby IN (
                         SELECT id_lobby FROM `lobby` 
                         WHERE data>CURRENT_DATE OR (data=CURRENT_DATE AND ora_inizio>CURRENT_TIME)

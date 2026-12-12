@@ -33,6 +33,9 @@
             case 6:
                 $contenuto = "Tentativo illegale di valutare una Lobby già valutata";
                 break;
+            case 7:
+                $contenuto = "Tentativo illegale di inserzione di un messaggio in una Lobby scaduta";
+                break;
             default:
                 $contenuto = "Qualcosa è andato storto!";
             }

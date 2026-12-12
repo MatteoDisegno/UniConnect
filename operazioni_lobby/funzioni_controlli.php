@@ -15,10 +15,10 @@
         $sql = "
             SELECT COUNT(*) AS num_lobby
             FROM lobby JOIN partecipazioni ON lobby.id_lobby=partecipazioni.id_lobby
-            WHERE email='$email_utente' AND (data>CURRENT_DATE OR (data=CURRENT_DATE AND ora_fine>CURRENT_TIME));
+            WHERE email=? AND (data>CURRENT_DATE OR (data=CURRENT_DATE AND ora_fine>CURRENT_TIME));
         ";
 
-        $result=$database->query($sql);
+        $result=$database->execute_query($sql,[$email_utente]);
 
         $row = mysqli_fetch_array($result);
         $num_partecipazioni = $row['num_lobby'];
@@ -38,20 +38,73 @@
         $sql = "            
             SELECT COUNT(*) AS num_questionari
             FROM lobby JOIN partecipazioni ON lobby.id_lobby=partecipazioni.id_lobby
-            WHERE email='$email_utente' AND (data<CURRENT_DATE OR (data=CURRENT_DATE AND ora_fine<CURRENT_TIME))
+            WHERE email=? AND (data<CURRENT_DATE OR (data=CURRENT_DATE AND ora_fine<CURRENT_TIME))
             AND lobby.id_lobby NOT IN (
                 SELECT lobby.id_lobby
                 FROM questionario JOIN lobby ON questionario.id_lobby=lobby.id_lobby
-                WHERE email='$email_utente' 
+                WHERE email=? 
             );
         ";
 
-        $result=$database->query($sql);
+        $result=$database->execute_query($sql,[$email_utente,$email_utente]);
 
         $row = mysqli_fetch_array($result);
         $num_questionari = $row['num_questionari'];
 
         return $num_questionari;
+    }
+
+    /**
+     * Restituisce una variabile booleana che indica se l'utente è iscritto o no alla lobby
+     * 
+     * @param Email $email_utente L'email dell'utente
+     * @param ID_lobby $id_lobby L'ID della lobby
+     * @param Database $database La connessione al database utilizzato
+     * @author Matteo Disegno <m.disegno@studenti.poliba.it>
+     * @return iscritto
+     */
+    function utente_iscritto_a_lobby($email_utente,$id_lobby,$database){
+        $sql = "
+            SELECT email,id_lobby
+            FROM partecipazioni
+            WHERE email=? AND id_lobby=?;
+        ";
+
+        $result=$database->execute_query($sql,[$email_utente,$id_lobby]);
+
+        if($result->num_rows>0){
+            $iscritto = true;
+        }else{
+            $iscritto = false;
+        }
+
+        return $iscritto;
+    }
+
+    /**
+     * Restituisce una variabile booleana che indica se la lobby inserita è scaduta
+     * 
+     * @param ID_lobby $id_lobby L'ID della lobby
+     * @param Database $database La connessione al database utilizzato
+     * @author Matteo Disegno <m.disegno@studenti.poliba.it>
+     * @return scaduta
+     */
+    function lobby_scaduta($id_lobby,$database){
+        $sql = "
+            SELECT id_lobby
+            FROM lobby
+            WHERE id_lobby=? AND (data<CURRENT_DATE OR (data=CURRENT_DATE AND ora_fine<CURRENT_TIME))
+        ";
+
+        $result=$database->execute_query($sql,[$id_lobby]);
+
+        if($result->num_rows>0){
+            $scaduta = true;
+        }else{
+            $scaduta = false;
+        }
+
+        return $scaduta;
     }
 
 ?>
