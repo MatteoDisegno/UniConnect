@@ -1,3 +1,63 @@
+<?php
+    include("../check_login.inc");
+    include("../connessione_db.inc");
+
+    if(isset($_POST['id_lobby_scelta'])){
+        $_SESSION['id_lobby_chat'] = $_POST['id_lobby_scelta'];
+    }
+    if(!isset($_SESSION['id_lobby_chat'])){
+        header("Location: visualizza_lobby_partecipate.php");
+        exit();
+    }
+    $email_utente = $_SESSION['email_utente'];
+    $id_lobby_chat = $_SESSION['id_lobby_chat'];
+    
+    //Controllo se l'utente partecipa alla lobby scelta
+    $sql_controllo = "
+        SELECT lobby.id_lobby,data,ora_fine
+        FROM lobby JOIN partecipazioni ON lobby.id_lobby=partecipazioni.id_lobby
+        WHERE email='$email_utente' AND partecipazioni.id_lobby='$id_lobby_chat';
+    ";
+
+    $result=$conn->query($sql_controllo);
+    if($result->num_rows<=0){
+        header("Location: pagina_errore.php?err_msg_code=3");
+        exit();
+    }
+
+    //Controllo per stabilire se la lobby è scaduta
+    $row = mysqli_fetch_array($result);
+    $data_lobby = strtotime($row['data']);
+    $ora_fine = strtotime($row['ora_fine']);
+
+    date_default_timezone_set("Europe/Rome");
+    $data_corrente = strtotime(date('Y-m-d'));
+    $ora_corrente = time();
+
+    $differenza_data = $data_lobby - $data_corrente;
+    $differenza_data_giorni = $differenza_data / (60*60*24);
+    $differenza_ora = $ora_fine - $ora_corrente;
+
+    if($differenza_data_giorni<0){
+        $scaduta = true;
+    }else if($differenza_data_giorni == 0 && $differenza_ora<0){
+        $scaduta = true;
+    }else{
+        $scaduta = false;
+    }
+
+    //Query per collezionare tutti i messaggi della lobby
+    $sql = "
+        SELECT testo,data_invio,ora_invio,nome,cognome,utente.email
+        FROM messaggio LEFT JOIN utente ON messaggio.email=utente.email
+        WHERE id_lobby = '$id_lobby_chat'
+        ORDER BY data_invio ASC, ora_invio ASC;
+    ";
+
+    //echo $sql;
+
+    $result = $conn->query($sql);
+?>
 <html>
     <head>
         <title>Chat Lobby attiva</title>
@@ -15,64 +75,7 @@
         <h1>Chat Lobby</h1>
         <div class='container chat' id='chat'>
         <?php
-            include("../check_login.inc");
-            include("../connessione_db.inc");
-
-            if(isset($_POST['id_lobby_scelta'])){
-                $_SESSION['id_lobby_chat'] = $_POST['id_lobby_scelta'];
-            }
-            if(!isset($_SESSION['id_lobby_chat'])){
-                header("Location: visualizza_lobby_partecipate.php");
-                exit();
-            }
-            $email_utente = $_SESSION['email_utente'];
-            $id_lobby_chat = $_SESSION['id_lobby_chat'];
             
-            //Controllo se l'utente partecipa alla lobby scelta
-            $sql_controllo = "
-                SELECT lobby.id_lobby,data,ora_fine
-                FROM lobby JOIN partecipazioni ON lobby.id_lobby=partecipazioni.id_lobby
-                WHERE email='$email_utente' AND partecipazioni.id_lobby='$id_lobby_chat';
-            ";
-
-            $result=$conn->query($sql_controllo);
-            if($result->num_rows<=0){
-                header("Location: pagina_errore.php?err_msg_code=3");
-                exit();
-            }
-
-            //Controllo per stabilire se la lobby è scaduta
-            $row = mysqli_fetch_array($result);
-            $data_lobby = strtotime($row['data']);
-            $ora_fine = strtotime($row['ora_fine']);
-
-            date_default_timezone_set("Europe/Rome");
-            $data_corrente = strtotime(date('Y-m-d'));
-            $ora_corrente = time();
-
-            $differenza_data = $data_lobby - $data_corrente;
-            $differenza_data_giorni = $differenza_data / (60*60*24);
-            $differenza_ora = $ora_fine - $ora_corrente;
-
-            if($differenza_data_giorni<0){
-                $scaduta = true;
-            }else if($differenza_data_giorni == 0 && $differenza_ora<0){
-                $scaduta = true;
-            }else{
-                $scaduta = false;
-            }
-
-            //Query per collezionare tutti i messaggi della lobby
-            $sql = "
-                SELECT testo,data_invio,ora_invio,nome,cognome,utente.email
-                FROM messaggio LEFT JOIN utente ON messaggio.email=utente.email
-                WHERE id_lobby = '$id_lobby_chat'
-                ORDER BY data_invio ASC, ora_invio ASC;
-            ";
-
-            //echo $sql;
-
-            $result = $conn->query($sql);
             $messaggio_html = "";
 
             if($result->num_rows>0){
@@ -123,27 +126,27 @@
                 }
                
             }
-
-            //Aggiunta della barra per scrivere messaggi se la lobby non è scaduta
-            if(!$scaduta){
-                echo "<div class='container' style='width=100%'>
-                    <form action='invia_messaggio.php' method='post'>
-                        <input type='text' name='testo_messaggio' required autofocus>
-                        <input type='submit' value='Invia'>
-                    </form>
-                </div>";
-            }
-
         ?>
         </div>      
         <br>
+        <div class='container' width='100%' align='center'>
         <?php
+            //Aggiunta della barra per scrivere messaggi se la lobby non è scaduta
             if(!$scaduta){
-                echo "<a href='visualizza_lobby_partecipate.php'>Torna indietro</a>";
-            }else{
-                echo "<a href='visualizza_lobby_scadute.php'>Torna indietro</a>";
+                echo "
+                    <form action='invia_messaggio.php' method='post'>
+                        <textarea name='testo_messaggio' rows='2' cols='100%' required autofocus></textarea>
+                        <input class='btn btn-primary' type='submit' value='Invia'>
+                    </form>
+                ";
             }
-          
+
+            if(!$scaduta){
+                echo "<a class='btn btn-danger' href='visualizza_lobby_partecipate.php'>Torna indietro</a>";
+            }else{
+                echo "<a class='btn btn-danger' href='visualizza_lobby_scadute.php'>Torna indietro</a>";
+            }    
         ?>
+        </div>
     </body>
 </html>

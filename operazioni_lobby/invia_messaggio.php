@@ -8,7 +8,7 @@
     }
 
     $email_utente = $_SESSION['email_utente'];
-    $testo = $_POST['testo_messaggio'];
+    $testo = $conn->real_escape_string($_POST['testo_messaggio']);
     $id_lobby = $_SESSION['id_lobby_chat'];
 
     //Controllo sel'utente è iscritto alla Lobby a cui vuole mandare il messaggio
@@ -32,6 +32,6 @@
 
     $conn->query($sql);
 
-    header("Location: chat_lobby_attiva.php");
+    header("Location: chat_lobby.php");
 
 ?>
