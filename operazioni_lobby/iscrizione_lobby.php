@@ -1,6 +1,21 @@
 <?php
     include("../check_login.inc");
     include("../connessione_db.inc");
+    include("funzioni_controlli.php");
+
+    $email_utente = $_SESSION['email_utente'];
+
+    $num_lobby_attive = num_lobby_attive_utente($email_utente, $conn);
+    if($num_lobby_attive >= 3){
+        header("Location: ../home.php");
+        exit();
+    }
+
+    $num_questionari = num_questionari_utente($email_utente, $conn);
+    if($num_questionari > 0){
+        header("Location: visualizza_lobby_scadute.php");
+        exit();
+    }
 
     if(!isset($_POST['id_lobby_scelta'])){
         header("Location: visualizza_lobby_nuove.php");
@@ -9,11 +24,9 @@
 
     /*
     Bisogna rifare tutti i controlli se la lobby selezionata è idonea
-    Oppure se l'utente ha raggiunto il limite o stanno questionari di fare
-    magari li aggiungo quando siamo arrivati ai questionari
     */
     $id_lobby_scelta = $_POST["id_lobby_scelta"];
-    $email_utente = $_SESSION['email_utente'];
+  
 
     $sql = "
         INSERT INTO `partecipazioni`(`email`, `id_lobby`)

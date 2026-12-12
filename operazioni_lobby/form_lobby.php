@@ -1,9 +1,21 @@
 <?php
-   if(session_status()==PHP_SESSION_NONE){
-      session_start();
-   }
    include("../check_login.inc");
-   //include("../connessione_db.inc");
+   include("../connessione_db.inc");
+   include("funzioni_controlli.php");
+
+   $email_utente = $_SESSION['email_utente'];
+
+   $num_lobby_attive = num_lobby_attive_utente($email_utente, $conn);
+   if($num_lobby_attive >= 3){
+      header("Location: ../home.php");
+      exit();
+   }
+
+   $num_questionari = num_questionari_utente($email_utente, $conn);
+   if($num_questionari > 0){
+      header("Location: visualizza_lobby_scadute.php");
+      exit();
+   }
 
 ?>
 
