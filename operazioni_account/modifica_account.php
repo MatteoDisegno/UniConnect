@@ -20,9 +20,9 @@ if($eta <= 0) {
     exit;
 }
 
-$sql = "UPDATE utente SET nome='$nome', cognome='$cognome', eta='$eta', corso='$corso' WHERE email='$email';";
+$sql = "UPDATE utente SET nome=?, cognome=?, eta=?, corso=? WHERE email=?";
 
-$conn->query($sql);
+$conn->execute_query($sql,[$nome,$cognome,$eta,$corso,$email]);
 
 $_SESSION["nome_utente"] = $nome;
 $_SESSION["cognome_utente"] = $cognome;

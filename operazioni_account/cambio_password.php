@@ -49,9 +49,9 @@ if(!$uppercase || !$lowercase || !$number || !$specialChars || strlen($password)
 
 $hashed_password = hash('sha256',$password);
 
-$sql = "UPDATE utente SET password='$hashed_password' WHERE email='$email';";
+$sql = "UPDATE utente SET password=? WHERE email=?";
 
-$conn->query($sql);
+$conn->execute_query($sql,[$hashed_password,$email]);
 
 
 header("Location: ../home.php");
