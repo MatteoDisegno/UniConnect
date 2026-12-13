@@ -1,0 +1,201 @@
+/* ==========================================
+   Stile Home Uniconnect - ottimizzato per PC
+   ========================================== */
+
+:root {
+    --viola: #6d28d9;
+    --viola-chiaro: #f3e8ff;
+    --azzurro: #0ea5e9;
+    --sfondo: #f4f6fb;
+    --altezza-navbar: 76px;
+    --margine-navbar: 2.5rem;      /* distanza di logo e pulsanti dai bordi */
+}
+
+body {
+    background-color: var(--sfondo);
+    font-size: 1rem;
+    /* spazio per la navbar fissa, altrimenti copre l'inizio della pagina */
+    padding-top: var(--altezza-navbar);
+}
+
+/* Larghezza massima del contenuto */
+.app-container {
+    max-width: 1200px;
+}
+
+/* ==========================================
+   NAVBAR (fissa in alto, a tutta larghezza)
+   ========================================== */
+.app-navbar {
+    min-height: var(--altezza-navbar);
+    padding: 0;
+    background-color: rgba(255, 255, 255, .92);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 2px 12px rgba(15, 23, 42, .08);
+}
+
+/* Logo a sinistra e pulsanti a destra, con un po' di margine dai bordi */
+.app-navbar > .container-fluid {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+}
+
+/* Linea sottile con il gradiente del logo lungo il bordo inferiore */
+.app-navbar::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--viola), var(--azzurro));
+}
+
+.navbar-logo {
+    height: 48px;
+    width: auto;
+}
+
+/* Pulsante Logout */
+.btn-logout {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .55rem 1.25rem;
+    border: none;
+    border-radius: 50rem;
+    font-weight: 500;
+    background-color: #fee2e2;
+    color: #b91c1c;
+    transition: background-color .2s ease, color .2s ease;
+}
+
+.btn-logout:hover {
+    background-color: #dc2626;
+    color: #fff;
+}
+
+/* Voce Account (all'estrema destra) */
+.app-navbar .nav-link-account {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .55rem 1.25rem;
+    border-radius: 50rem;
+    font-weight: 500;
+    color: var(--viola);
+    background-color: var(--viola-chiaro);
+    transition: background-color .2s ease, color .2s ease;
+}
+
+.app-navbar .nav-link-account:hover {
+    background-color: var(--viola);
+    color: #fff;
+}
+
+/* ==========================================
+   BOX DI BENVENUTO
+   ========================================== */
+.hero {
+    background: linear-gradient(135deg, var(--viola), var(--azzurro));
+    color: #fff;
+    border-radius: 1.25rem;
+}
+
+/* ==========================================
+   CARD DELLE AZIONI
+   ========================================== */
+.action-card {
+    border: none;
+    border-radius: 1rem;
+    text-decoration: none;
+    color: inherit;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.action-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 .75rem 1.5rem rgba(109, 40, 217, .2);
+    color: inherit;
+}
+
+.icon-circle {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    background-color: var(--viola-chiaro);
+    color: var(--viola);
+    transition: background-color .2s ease, color .2s ease;
+}
+
+.action-card:hover .icon-circle {
+    background: linear-gradient(135deg, var(--viola), var(--azzurro));
+    color: #fff;
+}
+
+/* ==========================================
+   DISTANZA TRA BARRA DI NAVIGAZIONE E BOX
+   ========================================== */
+.pagina-home {
+    padding-top: 2rem;      /* distanza dalla barra: cambia questo valore */
+    padding-bottom: 1rem;
+    justify-content: flex-start;
+}
+
+/* ==========================================
+   DESKTOP (schermi da 992px in su)
+   ========================================== */
+@media (min-width: 992px) {
+    .app-navbar > .container-fluid {
+        padding-left: var(--margine-navbar);
+        padding-right: var(--margine-navbar);
+    }
+
+    .hero h1 {
+        font-size: 1.9rem;
+    }
+
+    .hero p {
+        font-size: 1.05rem;
+    }
+
+    .action-card {
+        padding: 1.5rem 2rem !important;
+    }
+
+    .icon-circle {
+        width: 84px;
+        height: 84px;
+        font-size: 2.3rem;
+        margin-bottom: 1.25rem !important;
+    }
+
+    .action-card h5 {
+        font-size: 1.3rem;
+    }
+
+    .action-card p {
+        font-size: .95rem;
+    }
+}
+
+/* Box di benvenuto più largo della riga di card (solo schermi grandi) */
+@media (min-width: 1300px) {
+    .hero {
+        margin-left: -6rem;     /* quanto esce a sinistra */
+        margin-right: -6rem;    /* quanto esce a destra */
+    }
+}
+
+/* ==========================================
+   MOBILE (menu a tendina della navbar)
+   ========================================== */
+@media (max-width: 991.98px) {
+    .app-navbar .navbar-collapse {
+        padding: 1rem 0;
+    }
+}
