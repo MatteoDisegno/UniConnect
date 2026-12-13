@@ -7,20 +7,27 @@
     exit();
   }
 
-  $recensione = $_POST['recensione'];
+ //Sanitizzazione messaggio di "Recensione" 
+  $recensione = trim($_POST['recensione'] ?? '');
+  $lunghezza = mb_strlen($recensione, 'UTF-8');
+
+  if ($lunghezza === 0 || $lunghezza > 750) {
+      header("Location: recensione.php");
+      exit();
+  }
   
   $data_recensione = date('Y-m-d');
   $ora_recensione = date('H:i:s');
 
   $email = $_SESSION['email_utente'];
 
-  $sql = "INSERT INTO recensione (recensione, data_recensione, ora_recensione, email) VALUES ('$recensione', '$data_recensione', '$ora_recensione', '$email')";
+  $sql = "INSERT INTO recensione (recensione, data_recensione, ora_recensione, email) VALUES (?, ?, ?, ?)";
 
-  $result = $conn->query($sql);
+  $result = $conn->execute_query($sql,[$recensione, $data_recensione, $ora_recensione, $email]);
 
   if ($result) {
     $conn->close();
-    header("Location: recensione.php");
+    header("Location: ../home.php");
     exit();
   } else {
       echo "Errore SQL: " . $conn->error;

@@ -17,6 +17,6 @@
         ?>
         <h3>Qui vanno i vari link</h3>
         <a href="logout.php">Logout</a>
-        <a href="recensione/recensione.php">Recensioni</a>
+        <a href="recensione/visualizzazione_recensione.php">Recensioni</a>
     </body>
 </html>
