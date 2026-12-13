@@ -10,13 +10,27 @@
         FROM lobby 
         WHERE 
         id_lobby NOT IN (
-        SELECT lobby.id_lobby
-        FROM lobby LEFT JOIN partecipazioni ON lobby.id_lobby=partecipazioni.id_lobby
-        WHERE email=?)
+            SELECT lobby.id_lobby
+            FROM lobby LEFT JOIN partecipazioni ON lobby.id_lobby=partecipazioni.id_lobby
+            WHERE email=?)
         AND (data>CURRENT_DATE OR (data=CURRENT_DATE AND ora_inizio>CURRENT_TIME))
     ";
 
     $result = $conn->execute_query($sql,[$email]);
+
+    if(isset($_POST['categoria_filtro'])){
+        echo "Yeah Categoria!";
+        $categoria_filtro = $_POST['categoria_filtro'];
+    }else{
+        $categoria_filtro = NULL;
+    }
+
+    if(isset($_POST['data_filtro']) && $_POST['data_filtro']!=""){
+        $data_filtro = $_POST['data_filtro'];
+    }else{
+        $data_filtro = NULL;
+    }
+    
 ?>
 <html>
     <head>
@@ -24,11 +38,33 @@
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">  </head>
     </head>
     <body>
-        <h1>Lobby nuove in programma!</h1>
+        <div class='container' style="display:flex; flex-direction: row; justify-content: center; align-items: center; column-gap: 10%">
+            <h1>Lobby nuove in programma!</h1>
+            <form action='visualizza_lobby_nuove.php' method='post'>
 
+                <label for="categoria">Tipo</label>
+                <select id="categoria" name="categoria_filtro">
+                    <option value="" disabled selected>-- Seleziona --</option>
+                    <option value="gruppo di lavoro">Gruppo di lavoro</option>
+                    <option value="svago">Svago</option>
+                    <option value="pranzo">Pranzo</option>
+                </select>
+
+                <label for="data">Data</label>
+                <input type="date" id="data" name="data_filtro">
+
+                <button type="submit" class="btn btn-success">Filtra</button>
+            </form>
+        </div>
         <?php           
             if($result->num_rows>0){
+                $numero_lobby = 0;
+
                 foreach($result as $row){
+
+                    $flag_categoria = true;
+                    $flag_data = true;
+
                     $id_lobby = $row['id_lobby'];
                     $titolo = $row['titolo'];
                     $descrizione = $row['descrizione'];
@@ -40,6 +76,8 @@
                     $ora_fine = $row['ora_fine'];
                     
                     $num_partecipanti = num_iscritti_lobby($id_lobby,$conn);
+
+                    //PARTE GRAFICA 
 
                     if($num_partecipanti>=$capienza){
                         $string_button = "<button type='submit' class='btn btn-primary' disabled>Invia</button>";
@@ -69,7 +107,24 @@
                             . $string_form .
                         "</div>
                     ";
-                    echo $string_lobby;
+
+                    //FILTRI 
+
+                    if(isset($categoria_filtro) && $categoria!=$categoria_filtro){
+                        $flag_categoria = false;
+                    }
+
+                    if(isset($data_filtro) && $data!=$data_filtro){
+                        $flag_data = false;
+                    }
+
+                    if($flag_categoria && $flag_data){
+                        $numero_lobby = $numero_lobby + 1;
+                    }                    
+                }
+
+                if($numero_lobby == 0){
+                    echo "<h3>Non ce nessuna lobby con i filtri applicati</h3>";
                 }
             }else{
                 echo "<h3>Non ce nessuna lobby a cui partecipare ;( ... creane una tu!</h3>";
