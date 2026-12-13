@@ -107,4 +107,24 @@
         return $scaduta;
     }
 
+    /**
+     * Restituisce il numero di iscritti ad una Lobby
+     * 
+     * @param ID_lobby $id_lobby L'ID della lobby
+     * @param Database $database La connessione al database utilizzato
+     * @author Matteo Disegno <m.disegno@studenti.poliba.it>
+     * @return num_iscritti
+     */
+    function num_iscritti_lobby($id_lobby,$database){
+        $sql = "
+            SELECT email
+            FROM partecipazioni
+            WHERE id_lobby = ?; 
+        ";
+
+        $result=$database->execute_query($sql,[$id_lobby]);
+        $num_iscritti = $result->num_rows;
+        return $num_iscritti;
+    }
+
 ?>
