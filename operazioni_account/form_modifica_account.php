@@ -18,8 +18,8 @@
         include("../connessione_db.inc");
         
         $email = $_SESSION['email_utente'];
-        $sql = "SELECT * FROM utente WHERE email='$email'";
-        $conn = $conn->query($sql);
+        $sql = "SELECT * FROM utente WHERE email= ? ";
+        $conn = $conn->execute_query($sql,[$email]);
         $row = mysqli_fetch_array($conn);
         $nome = $_SESSION['nome_utente'];
         $cognome = $_SESSION['cognome_utente'];

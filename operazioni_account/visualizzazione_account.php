@@ -20,8 +20,8 @@
     <?php        
      $email = $_SESSION["email_utente"];
 
-     $sql = "SELECT * FROM utente WHERE email = '$email'";
-     $result = $conn->query($sql);
+     $sql = "SELECT * FROM utente WHERE email = ? ";
+     $result = $conn->execute_query($sql,[$email]);
      $row = $result->fetch_assoc();
 
      $nome = $row['nome'];

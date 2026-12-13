@@ -27,6 +27,6 @@ $conn->execute_query($sql,[$nome,$cognome,$eta,$corso,$email]);
 $_SESSION["nome_utente"] = $nome;
 $_SESSION["cognome_utente"] = $cognome;
 
-header("Location: ../home.php");
+header("Location: visualizzazione_account.php");
 
 ?>

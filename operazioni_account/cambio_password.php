@@ -11,8 +11,8 @@ $email = $_SESSION['email_utente'];
 $password_attuale =  $conn ->real_escape_string($_POST['password_attuale']);
 $hashed_password_attuale = hash('sha256',$password_attuale);
 
-$sql = "SELECT * FROM utente WHERE email= '$email'";
-$result = $conn->query($sql);
+$sql = "SELECT * FROM utente WHERE email= ?";
+$result = $conn->execute_query($sql,[$email]);
 $row = $result->fetch_assoc();
 
 $pw = $row['password'];
@@ -54,6 +54,6 @@ $sql = "UPDATE utente SET password=? WHERE email=?";
 $conn->execute_query($sql,[$hashed_password,$email]);
 
 
-header("Location: ../home.php");
+header("Location: visualizzazione_account.php");
 
 ?>
