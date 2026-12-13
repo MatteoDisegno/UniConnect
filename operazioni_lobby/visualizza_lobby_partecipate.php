@@ -45,12 +45,12 @@
                 )
             AND lobby.id_lobby IN (
                 SELECT id_lobby FROM partecipazioni
-                WHERE email='$email'
+                WHERE email=?
                 )
         GROUP BY id_lobby;
     ";
 
-    $result = $conn->query($sql);
+    $result = $conn->execute_query($sql,[$email]);
 ?>
 
 <html>

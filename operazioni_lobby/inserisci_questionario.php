@@ -28,10 +28,10 @@
     $sql_controllo = "
         SELECT id_questionario
         FROM questionario
-        WHERE email='$email_utente' AND id_lobby='$id_lobby';
+        WHERE email=? AND id_lobby=?;
     ";
 
-    $result=$conn->query($sql_controllo);
+    $result=$conn->execute_query($sql_controllo,[$email_utente,$id_lobby]);
     if($result->num_rows>0){
         header("Location: pagina_errore.php?err_msg_code=6");
         exit();
@@ -45,10 +45,10 @@
 
     $sql = "
         INSERT INTO `questionario`(`valutazione`, `id_lobby`, `email`) 
-        VALUES ('$valutazione','$id_lobby','$email_utente')
+        VALUES (?,?,?)
     ";
 
-    $conn->query($sql);
+    $conn->execute_query($sql,[$valutazione,$id_lobby,$email_utente]);
 
     header("Location: visualizza_lobby_scadute.php");
 

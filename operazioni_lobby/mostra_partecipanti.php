@@ -1,18 +1,30 @@
 <?php
     include("../check_login.inc");
     include("../connessione_db.inc");
+    include("funzioni_controlli.php");
 
     $email_utente = $_SESSION['email_utente'];
     $id_lobby_chat = $_POST['id_lobby_scelta'];
-    
+
     //Controllo se l'utente partecipa alla lobby scelta
-    $sql_controllo = "
+    $iscritto = utente_iscritto_a_lobby($email_utente,$id_lobby_chat,$conn);
+
+    if(!$iscritto){
+        header("Location: pagina_errore.php?err_msg_code=1");
+        exit();
+    }
+
+    //Controllo per stabilire se la lobby è scaduta
+    $scaduta = lobby_scaduta($id_lobby_chat,$conn);
+    
+    
+    /* $sql_controllo = "
         SELECT lobby.id_lobby,data,ora_fine
         FROM lobby JOIN partecipazioni ON lobby.id_lobby=partecipazioni.id_lobby
-        WHERE email='$email_utente' AND partecipazioni.id_lobby='$id_lobby_chat';
+        WHERE email=? AND partecipazioni.id_lobby=?;
     ";
 
-    $result=$conn->query($sql_controllo);
+    $result=$conn->execute_query($sql_controllo,[$email_utente,$id_lobby_chat]);
     if($result->num_rows<=0){
         header("Location: pagina_errore.php?err_msg_code=2");
         exit();
@@ -38,15 +50,16 @@
     }else{
         $scaduta = false;
     }
+    */
 
-    //Query per collezionare tutti i messaggi della lobby
+    //Query per collezionare tutti i partecipanti della lobby
     $sql = "
         SELECT utente.email AS email,nome,cognome,eta,corso
         FROM partecipazioni JOIN utente ON partecipazioni.email=utente.email
-        WHERE id_lobby = '$id_lobby_chat'
+        WHERE id_lobby = ?
     ";
 
-    $result = $conn->query($sql);
+    $result = $conn->execute_query($sql,[$id_lobby_chat]);
 ?>
 <html>
     <head>

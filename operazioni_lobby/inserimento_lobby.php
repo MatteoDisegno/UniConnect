@@ -3,7 +3,7 @@
     include("../connessione_db.inc");
     include("funzioni_controlli.php");
 
-    $email = $_SESSION['email_utente'];
+    $email_utente = $_SESSION['email_utente'];
 
     $num_lobby_attive = num_lobby_attive_utente($email_utente, $conn);
     if($num_lobby_attive >= 3){
@@ -88,9 +88,9 @@
     //invece di per esempio prenderlo da un altro insert nel caso stesse accadendo contemporaneamente ma bohhhh non lo so.
     $sql = "
         INSERT INTO `lobby`(`titolo`, `descrizione`, `categoria`, `capienza`, `luogo`, `data`, `ora_inizio`, `ora_fine`) 
-        VALUES ('$titolo','$descrizione','$categoria','$capienza','$luogo','$data','$ora_inizio','$ora_fine');
+        VALUES (?,?,?,?,?,?,?,?);
     ";
-    $conn->query($sql);
+    $conn->execute_query($sql,[$titolo,$descrizione,$categoria,$capienza,$luogo,$data,$ora_inizio,$ora_fine]);
 
     $sql = "SELECT LAST_INSERT_ID()";
     $result = $conn->query($sql);
@@ -99,9 +99,9 @@
     $nuovo_id_lobby = $row['LAST_INSERT_ID()'];
     $sql = "
         INSERT INTO `partecipazioni`(`email`, `id_lobby`) 
-        VALUES ('$email','$nuovo_id_lobby');
+        VALUES (?,?);
     ";
-    $conn->query($sql);
+    $conn->execute_query($sql,[$email_utente,$nuovo_id_lobby]);
 
     header("Location: ../home.php");
 ?>

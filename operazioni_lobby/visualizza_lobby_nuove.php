@@ -6,12 +6,14 @@
     $email = $_SESSION['email_utente'];
 
     $sql = "
-        SELECT lobby.id_lobby,titolo,descrizione,categoria,capienza,luogo,data,ora_inizio,ora_fine
-        FROM lobby LEFT JOIN partecipazioni ON lobby.id_lobby=partecipazioni.id_lobby
+        SELECT id_lobby,titolo,descrizione,categoria,capienza,luogo,data,ora_inizio,ora_fine
+        FROM lobby 
         WHERE 
-        (data>CURRENT_DATE OR (data=CURRENT_DATE AND ora_inizio>CURRENT_TIME))
-        AND
-        (email <> ? OR email IS NULL)
+        id_lobby NOT IN (
+        SELECT lobby.id_lobby
+        FROM lobby LEFT JOIN partecipazioni ON lobby.id_lobby=partecipazioni.id_lobby
+        WHERE email=?)
+        AND (data>CURRENT_DATE OR (data=CURRENT_DATE AND ora_inizio>CURRENT_TIME))
     ";
 
     $result = $conn->execute_query($sql,[$email]);

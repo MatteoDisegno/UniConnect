@@ -30,10 +30,10 @@
 
     $sql = "
         INSERT INTO `partecipazioni`(`email`, `id_lobby`)
-        VALUES ('$email_utente','$id_lobby_scelta');
+        VALUES (?,?);
     ";
 
-    $conn->query($sql);
+    $conn->execute_query($sql,[$email_utente,$id_lobby_scelta]);
 
     header("Location: visualizza_lobby_nuove.php");
 ?>

@@ -17,10 +17,10 @@
 
     $sql = "
         DELETE FROM `partecipazioni`
-        WHERE email='$email_utente' AND id_lobby='$id_lobby_scelta';
+        WHERE email=? AND id_lobby=?;
     ";
 
-    $conn->query($sql);
+    $conn->execute_query($sql,[$email_utente,$id_lobby_scelta]);
 
     header("Location: visualizza_lobby_partecipate.php");
 ?>
