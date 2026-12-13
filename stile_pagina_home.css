@@ -1,5 +1,5 @@
 /* ==========================================
-   Stile Home Uniconnect - ottimizzato per PC
+           Stile Home Uniconnect
    ========================================== */
 
 :root {
@@ -24,7 +24,7 @@ body {
 }
 
 /* ==========================================
-   NAVBAR (fissa in alto, a tutta larghezza)
+        BARRA DI NAVIGAZIONE (in alto)
    ========================================== */
 .app-navbar {
     min-height: var(--altezza-navbar);
@@ -75,7 +75,7 @@ body {
     color: #fff;
 }
 
-/* Voce Account (all'estrema destra) */
+/* Voce Account */
 .app-navbar .nav-link-account {
     display: inline-flex;
     align-items: center;
@@ -94,7 +94,7 @@ body {
 }
 
 /* ==========================================
-   BOX DI BENVENUTO
+              BOX DI BENVENUTO
    ========================================== */
 .hero {
     background: linear-gradient(135deg, var(--viola), var(--azzurro));
@@ -103,7 +103,7 @@ body {
 }
 
 /* ==========================================
-   CARD DELLE AZIONI
+              CARD DELLE AZIONI
    ========================================== */
 .action-card {
     border: none;
@@ -138,7 +138,7 @@ body {
 }
 
 /* ==========================================
-   DISTANZA TRA BARRA DI NAVIGAZIONE E BOX
+    DISTANZA TRA BARRA DI NAVIGAZIONE E BOX
    ========================================== */
 .pagina-home {
     padding-top: 2rem;      /* distanza dalla barra: cambia questo valore */
@@ -192,7 +192,7 @@ body {
 }
 
 /* ==========================================
-   MOBILE (menu a tendina della navbar)
+   MOBILE (menu a tendina della barra di navigazione)
    ========================================== */
 @media (max-width: 991.98px) {
     .app-navbar .navbar-collapse {
