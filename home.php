@@ -13,6 +13,13 @@
             include("check_login.inc");
             $nome = $_SESSION["nome_utente"];
             $cognome = $_SESSION["cognome_utente"];
+
+            // Messaggio di errore
+            $err_msg = "";
+            if (isset($_SESSION["err_msg"])) {
+                $err_msg = htmlspecialchars($_SESSION["err_msg"]);
+                unset($_SESSION["err_msg"]);   // si mostra una volta sola
+            }
         ?>
 
         <!-- Barra di Navigazione con logo, link operazioni account e logout -->
@@ -44,6 +51,24 @@
 
             </div>
         </nav>
+
+        <!-- Messaggio di errore: box al centro della pagina -->
+        <?php if ($err_msg != "") { ?>
+            <div class="alert fade show overlay-errore" role="alert">
+                <div class="box-errore">
+                    <div class="corpo-errore">
+                        <i class="bi bi-exclamation-triangle-fill icona-errore"></i>
+                        <div class="testo-errore">
+                            <h5>Attenzione</h5>
+                            <p><?php echo $err_msg; ?></p>
+                        </div>
+                    </div>
+                    <div class="azioni-errore">
+                        <button type="button" class="btn-chiudi-errore" data-bs-dismiss="alert">Chiudi</button>
+                    </div>
+                </div>
+            </div>
+        <?php } ?>
 
         <div class="container app-container pagina-home">
 
