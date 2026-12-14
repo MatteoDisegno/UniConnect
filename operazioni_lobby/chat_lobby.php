@@ -77,7 +77,7 @@
                         $messaggio_html = "
                             <div align='right' class='container message_div_user'>
                                 <h5>$nome $cognome</h5>
-                                <h5 class='message_cont_user'>$testo</h5>
+                                <h5 class='message_cont message_cont_user'>$testo</h5>
                                 <p>$data_invio | $ora_invio</p>
                             </div>
                         ";
@@ -85,7 +85,7 @@
                         $messaggio_html = "
                             <div align='left' class='container message_div_friend'>
                                 <h5>$nome $cognome $email</h5>
-                                <h5 class='message_cont_friend'>$testo</h5>
+                                <h5 class='message_cont message_cont_friend'>$testo</h5>
                                 <p>$data_invio | $ora_invio</p>
                             </div>
                         ";

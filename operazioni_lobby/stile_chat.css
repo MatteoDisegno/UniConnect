@@ -4,16 +4,24 @@
     max-height: 80%;
     overflow-y: auto;
 }
-.message_cont_user{
-    align-items: right;
-    max-width: 100%;
-    word-wrap: break-word;
-    background-color: rgb(130, 236, 177);
-}
-.message_cont_friend{
+
+.message_cont{
+    padding-top: 10px;
+    padding-right: 10px;
+    padding-bottom: 10px;
+    padding-left: 10px;
     align-items: left;
     max-width: 100%;
     word-wrap: break-word;
+    border-radius: 10px;
+    display: inline-block
+}
+
+.message_cont_user{
+    background-color: rgb(130, 236, 177);
+
+}
+.message_cont_friend{
     background-color: rgb(205, 205, 205);
 }
 .message_div_user{
