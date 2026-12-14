@@ -119,6 +119,7 @@
                     }
 
                     if($flag_categoria && $flag_data){
+                        echo $string_lobby;
                         $numero_lobby = $numero_lobby + 1;
                     }                    
                 }
