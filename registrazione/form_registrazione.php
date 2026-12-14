@@ -110,8 +110,8 @@
        }
    }
    
-   function infoPassword(){
+   /* function infoPassword(){
        alert("La password deve avere almeno 8 caratteri dei quali almeno una lettera maiuscola, una minuscola, un numero e un carattere speciale!");
-   }
+   } */
   </script>
 </html>
