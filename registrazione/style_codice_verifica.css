@@ -1,0 +1,91 @@
+
+:root {
+    --viola: #6d28d9;
+    --azzurro: #0ea5e9;
+    --lilla-chiaro: #f3e8ff;
+    --sfumatura: linear-gradient(135deg, var(--viola), var(--azzurro));
+}
+
+body {
+    background-color: #f6f7fb;
+}
+
+/* Header con riga sfumata sotto */
+.header-sito {
+    background: white;
+    border-bottom: 3px solid transparent;
+    border-image: var(--sfumatura) 1;
+}
+
+/* Logo testuale con sfumatura (sostituiscilo con la tua immagine) */
+.logo {
+    font-size: 2.2rem;
+    font-weight: 800;
+    background: var(--sfumatura);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* Banner in alto */
+.banner {
+    background: var(--sfumatura);
+    color: white;
+    border-radius: 1.5rem;
+}
+
+@media (min-width: 1300px) {
+    .banner  {
+        margin-left: 15rem;
+        margin-right: 15rem;
+    }
+}
+
+/* Card bianca */
+.card-conferma {
+    border: none;
+    border-radius: 1.25rem;
+}
+
+/* Cerchio lilla dietro l'icona */
+.icona-cerchio {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--lilla-chiaro);
+    color: var(--viola);
+    font-size: 2.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+/* Campo di input */
+.form-control:focus {
+    border-color: var(--viola);
+    box-shadow: 0 0 0 0.25rem rgba(109, 40, 217, 0.15);
+}
+
+/* Pulsanti a pillola */
+.btn-viola {
+    background: var(--sfumatura);
+    color: white;
+    border: none;
+    border-radius: 50rem;
+}
+.btn-viola:hover {
+    color: white;
+    opacity: 0.9;
+}
+
+.btn-rosa {
+    background: #fee2e2;
+    color: #dc2626;
+    border: none;
+    border-radius: 50rem;
+}
+.btn-rosa:hover {
+    background: #fecaca;
+    color: #b91c1c;
+}
