@@ -72,9 +72,16 @@
                     $categoria = $row['categoria'];
                     $capienza = $row['capienza'];
                     $luogo = $row['luogo'];
-                    $data = $row['data'];
-                    $ora_inizio = $row['ora_inizio'];
-                    $ora_fine = $row['ora_fine'];
+
+                    $data_lobby = new DateTime($row['data']);
+                    $data = $data_lobby->format("d/m/Y");
+
+                    $inizio = new DateTime($row['ora_inizio']);
+                    $ora_inizio = $inizio->format("H:i");
+
+                    $fine = new DateTime($row['ora_fine']);
+                    $ora_fine = $fine->format("H:i");
+
                     $num_partecipanti = $row['COUNT(*)'];
 
                     $string_lobby = "
