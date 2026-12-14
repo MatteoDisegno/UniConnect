@@ -68,7 +68,7 @@
                         $cognome = $row['cognome'];
                     }
                     
-                    $testo = $row['testo'];
+                    $testo = str_replace("\\r\\n","<br>",($row['testo']));
                     $data_invio = $row['data_invio'];
                     $ora_invio = $row['ora_invio'];                                    
 
