@@ -1,0 +1,37 @@
+ :root { --viola:#6d28d9; --blu:#0ea5e9; --bg:#f5f7fb; --testo:#1e1b3a; }
+        * { box-sizing: border-box; }
+        body { margin:0; background:var(--bg); color:var(--testo);
+               font-family:'Poppins','Segoe UI',system-ui,sans-serif; }
+        header { background:#fff; display:flex; justify-content:space-between; align-items:center;
+                 padding:22px 64px; border-bottom:3px solid; border-image:linear-gradient(90deg,var(--viola),var(--blu)) 1; }
+        .logo { font-size:2.2rem; font-weight:800; text-decoration:none;
+                background:linear-gradient(90deg,var(--viola),var(--blu)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+        .pill { display:inline-block; padding:12px 24px; border-radius:30px; font-weight:600; text-decoration:none; margin-left:10px; }
+        .pill.account { background:#f1e8ff; color:var(--viola); }
+        .pill.logout  { background:#fde4e4; color:#dc2626; }
+        main { max-width:1100px; margin:40px auto; padding:0 20px; }
+        .hero { background:linear-gradient(90deg,var(--viola),var(--blu)); color:#fff; border-radius:24px; padding:30px; margin-bottom:30px; }
+        .hero h1 { margin:0 0 6px; font-size:2.1rem; }
+        .hero p { margin:0; font-size:1.1rem; opacity:.95; }
+        .card { background:#fff; border-radius:20px; box-shadow:0 4px 16px rgba(30,27,58,.07); padding:30px; margin-bottom:30px; }
+        .card h2 { margin:0 0 20px; font-size:1.4rem; display:flex; align-items:center; gap:14px; }
+        .icona { width:52px; height:52px; border-radius:50%; background:#f1e8ff; color:var(--viola);
+                 display:inline-flex; align-items:center; justify-content:center; font-size:1.5rem; }
+        .sommario { display:flex; gap:30px; align-items:center; margin-bottom:22px; flex-wrap:wrap; }
+        .media { font-size:3rem; font-weight:800; color:var(--viola); line-height:1; }
+        .sommario small { color:#6b7280; display:block; }
+        .riga { display:flex; align-items:center; margin-bottom:12px; }
+        .etichetta { width:60px; font-weight:600; }
+        .etichetta span { color:#f59e0b; }
+        .barra-contenitore { flex:1; background:#eef0f6; border-radius:20px; overflow:hidden; }
+        .barra { background:linear-gradient(90deg,var(--viola),var(--blu)); color:#fff; font-weight:600; font-size:.85rem;
+                 padding:5px 12px; text-align:right; min-width:34px; border-radius:20px; }
+        .testa { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px; }
+        .testa h2 { margin:0; }
+        .recensione { padding:16px 20px; margin-bottom:14px; background:#f8f6ff; border-left:4px solid var(--viola); border-radius:0 14px 14px 0; }
+        .recensione p { margin:0; line-height:1.6; }
+        .vuoto { text-align:center; color:#6b7280; padding:20px 0; }
+        .btn { display:inline-block; border-radius:30px; padding:12px 26px; font-weight:600; text-decoration:none;
+               background:linear-gradient(90deg,var(--viola),var(--blu)); color:#fff; }
+        .btn:hover { opacity:.9; color:#fff; }
+        @media (max-width:640px) { header { padding:16px 20px; } .logo { font-size:1.6rem; } }
