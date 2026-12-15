@@ -27,7 +27,7 @@
 
   if ($result) {
     $conn->close();
-    header("Location: ../home.php");
+    header("Location: visualizzazione_recensione.php");
     exit();
   } else {
       echo "Errore SQL: " . $conn->error;
