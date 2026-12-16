@@ -16,20 +16,33 @@
         AND (data>CURRENT_DATE OR (data=CURRENT_DATE AND ora_inizio>CURRENT_TIME))
     ";
 
-    $result = $conn->execute_query($sql,[$email]);
+    $vettore_parametri = [$email];
+    $filtri_attivi = false;
 
     if(isset($_POST['categoria_filtro'])){
-        echo "Yeah Categoria!";
-        $categoria_filtro = $_POST['categoria_filtro'];
-    }else{
-        $categoria_filtro = NULL;
+        $sql = $sql . " AND categoria = ?";
+        array_push($vettore_parametri,$_POST['categoria_filtro']);
+        $filtri_attivi = true;
     }
 
     if(isset($_POST['data_filtro']) && $_POST['data_filtro']!=""){
-        $data_filtro = $_POST['data_filtro'];
-    }else{
-        $data_filtro = NULL;
-    }
+        $sql = $sql . " AND data = ?";
+        array_push($vettore_parametri,$_POST['data_filtro']);
+        $filtri_attivi = true;
+    }    
+
+    if(isset($_POST['testo_filtro'])){
+        $parole_chiave = explode(" ",$conn->real_escape_string($_POST['testo_filtro']));
+        foreach($parole_chiave as $parola){
+            $parola_modificata = "%" . $parola . "%";
+            $sql = $sql . " AND (titolo LIKE ? OR descrizione LIKE ?)";
+            array_push($vettore_parametri,$parola_modificata);
+            array_push($vettore_parametri,$parola_modificata);
+        }      
+        $filtri_attivi = true;
+    }   
+
+    $result = $conn->execute_query($sql,$vettore_parametri);
     
 ?>
 <html>
@@ -38,9 +51,12 @@
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">  </head>
     </head>
     <body>
-        <div class='container' style="display:flex; flex-direction: row; justify-content: center; align-items: center; column-gap: 10%">
-            <h1>Lobby nuove in programma!</h1>
-            <form action='visualizza_lobby_nuove.php' method='post'>
+        <div class='container' style="display:flex; flex-direction: row; justify-content: center; align-items: center; column-gap: 10%; width=100%">
+            <h1 width='30%'>Lobby nuove in programma!</h1>
+            <form width='30%' action='visualizza_lobby_nuove.php' method='post'>
+
+                <label for="testo">Parole chiave</label>
+                <input type="text" id="testo" name = "testo_filtro">
 
                 <label for="categoria">Tipo</label>
                 <select id="categoria" name="categoria_filtro">
@@ -55,6 +71,7 @@
 
                 <button type="submit" class="btn btn-success">Filtra</button>
             </form>
+            <a width='10%' class="btn btn-danger" align="right" href="../home.php">Torna indietro</a>
         </div>
         <?php           
             if($result->num_rows>0){
@@ -114,32 +131,13 @@
                             . $string_form .
                         "</div>
                     ";
-
-                    //FILTRI 
-
-                    if(isset($categoria_filtro) && $categoria!=$categoria_filtro){
-                        $flag_categoria = false;
-                    }
-
-                    if(isset($data_filtro) && $data!=$data_filtro){
-                        $flag_data = false;
-                    }
-
-                    if($flag_categoria && $flag_data){
-                        echo $string_lobby;
-                        $numero_lobby = $numero_lobby + 1;
-                    }                    
+                    echo $string_lobby;
                 }
-
-                if($numero_lobby == 0){
-                    echo "<h3>Non ce nessuna lobby con i filtri applicati</h3>";
-                }
+            }else if($filtri_attivi){
+                echo "<h3>Non ce nessuna lobby con i filtri applicati</h3>";
             }else{
                 echo "<h3>Non ce nessuna lobby a cui partecipare ;( ... creane una tu!</h3>";
             }
-
         ?>
-        <br>
-        <a href="../home.php">Torna indietro</a>
     </body>
 </html>
