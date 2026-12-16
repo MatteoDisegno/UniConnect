@@ -79,13 +79,13 @@
                 <div class="collapse navbar-collapse" id="menuPrincipale">
                     <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
                         <li class="nav-item">
-                            <a class="btn-logout text-decoration-none" href="../logout.php">
-                                <i class="bi bi-box-arrow-right"></i>Logout
+                            <a class="nav-link-account text-decoration-none" href="../operazioni_account/visualizzazione_account.php">
+                                <i class="bi bi-person-circle fs-5"></i>Account
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link-account text-decoration-none" href="../operazioni_account/visualizzazione_account.php">
-                                <i class="bi bi-person-circle fs-5"></i>Account
+                            <a class="btn-logout text-decoration-none" href="../logout.php">
+                                <i class="bi bi-box-arrow-right"></i>Logout
                             </a>
                         </li>
                     </ul>
