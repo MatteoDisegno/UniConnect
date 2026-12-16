@@ -51,77 +51,132 @@
     ";
 
     $result = $conn->execute_query($sql,[$email]);
+
+    function formattaOra($ora) {
+    $o = new DateTime($ora);
+    return $o->format("H:i");
+    } 
+            
+    function formattaData($data) {
+        $d = new DateTime($data);
+        return $d->format("d/m/Y");
+    }
 ?>
 
 <html>
     <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Lobby partecipate</title>
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">  </head>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">  
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+        <link rel="stylesheet" href="stile_lobby_partecipate.css">
     </head>
     <body>
-        <h1>Lobby a cui partecipi</h1>
+        <!-- Barra di navigazione (uguale alla home) -->
+        <nav class="navbar navbar-expand-lg fixed-top app-navbar">
+            <div class="container-fluid">
 
-        <?php
-        
+                <a class="navbar-brand m-0" href="../home.php">
+                    <img src="../logo.png" alt="UniConnect" class="navbar-logo">
+                </a>
 
-            if($result->num_rows>0){
-                foreach($result as $row){
-                    $id_lobby = $row['id_lobby'];
-                    $titolo = $row['titolo'];
-                    $descrizione = $row['descrizione'];
-                    $categoria = $row['categoria'];
-                    $capienza = $row['capienza'];
-                    $luogo = $row['luogo'];
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipale" aria-controls="menuPrincipale" aria-expanded="false" aria-label="Apri il menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
 
-                    $data_lobby = new DateTime($row['data']);
-                    $data = $data_lobby->format("d/m/Y");
+                <div class="collapse navbar-collapse" id="menuPrincipale">
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
+                        <li class="nav-item">
+                            <a class="nav-link-account text-decoration-none" href="../operazioni_account/visualizzazione_account.php">
+                                <i class="bi bi-person-circle fs-5"></i>Account
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="btn-logout text-decoration-none" href="../logout.php">
+                                <i class="bi bi-box-arrow-right"></i>Logout
+                            </a>
+                        </li>
+                    </ul>
+                </div>
 
-                    $inizio = new DateTime($row['ora_inizio']);
-                    $ora_inizio = $inizio->format("H:i");
+            </div>
+        </nav>
 
-                    $fine = new DateTime($row['ora_fine']);
-                    $ora_fine = $fine->format("H:i");
+        <div class="container app-container py-4 py-lg-5">
 
-                    $num_partecipanti = $row['COUNT(*)'];
+            <!-- Intestazione pagina -->
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                <div>
+                    <h1 class="h2 fw-bold mb-1">Le tue Lobby attive</h1>
+                    <p class="text-muted mb-0">Le attività in programma a cui sei attualmente iscritto</p>
+                </div>
+                <a href="../home.php" class="btn-indietro text-decoration-none">
+                    <i class="bi bi-arrow-left"></i>Torna alla Home
+                </a>
+            </div>
 
-                    $string_lobby = "
-                        <div background-color='lightblue'>
-                            <h3>$titolo</h3>
-                            <br>
-                            <h5>Descrizione: $descrizione</h5>
-                            <br>
-                            <h5>Categoria: $categoria</h5>
-                            <br>
-                            <h5>Partecipanti: $num_partecipanti su $capienza</h5>
-                            <br>
-                            <h5>Luogo: $luogo</h5>
-                            <br>
-                            <h5>Data: $data</h5>
-                            <br>
-                            <h5>Dalle $ora_inizio alle $ora_fine</h5>
-                            <br>
-                            <form action='mostra_partecipanti.php' method='post'>
-                                <input type='hidden' name='id_lobby_scelta' value=$id_lobby>
-                                <button type='submit' class='btn btn-primary'>Mostra partecipanti</button>
-                            </form>
-                            <form action='chat_lobby.php' method='post'>
-                                <input type='hidden' name='id_lobby_scelta' value=$id_lobby>
-                                <button type='submit' class='btn btn-primary'>Chat Lobby</button>
-                            </form>
-                            <form action='disiscrizione_lobby.php' method='post'>
-                                <input type='hidden' name='id_lobby_scelta' value=$id_lobby>
-                                <button type='submit' class='btn btn-primary'>Cancella iscrizione</button>
-                            </form>
+        <?php if($result->num_rows>0){ ?>
+            <div class="row g-4">
+                <?php
+                    foreach($result as $row){
+                        $id_lobby = htmlspecialchars($row['id_lobby']);
+                        $titolo = htmlspecialchars($row['titolo']);
+                        $descrizione = htmlspecialchars($row['descrizione']);
+                        $categoria = htmlspecialchars($row['categoria']);
+                        $capienza = htmlspecialchars($row['capienza']);
+                        $luogo = htmlspecialchars($row['luogo']);
+                        $data = htmlspecialchars($row['data']);
+                        $ora_inizio = htmlspecialchars($row['ora_inizio']);
+                        $ora_fine = htmlspecialchars($row['ora_fine']);
+                        $num_partecipanti = $row['COUNT(*)'];
+                ?>
+                <div class="col-12 col-lg-6">
+                        <div class="card lobby-card h-100">
+                            <div class="lobby-testata d-flex justify-content-between align-items-center gap-2">
+                                <h2 class="h5 fw-bold mb-0"><?php echo $titolo; ?></h2>
+                                <span class="badge rounded-pill badge-categoria"><?php echo $categoria; ?></span>
+                            </div>
+
+                            <div class="card-body">
+                                <p class="mb-3"><?php echo $descrizione; ?></p>
+                                <ul class="lobby-info">
+                                    <li><i class="bi bi-people-fill"></i>Partecipanti: <?php echo $num_partecipanti; ?>/<?php echo $capienza; ?></li>
+                                    <li><i class="bi bi-geo-alt-fill"></i><?php echo $luogo; ?></li>
+                                    <li><i class="bi bi-calendar-event-fill"></i><?php echo formattaData($data); ?></li>
+                                    <li><i class="bi bi-clock-fill"></i>Dalle <?php echo formattaOra($ora_inizio); ?> alle <?php echo formattaOra($ora_fine); ?></li>
+                                </ul>
+                            </div>
+
+                            <!-- Azioni -->
+                            <div class="card-footer bg-white border-0 d-flex justify-content-center flex-wrap gap-2 pb-3 px-4">
+                                <form action="mostra_partecipanti.php" method="post" class="m-0">
+                                    <input type="hidden" name="id_lobby_scelta" value="<?php echo $id_lobby; ?>">
+                                    <button type="submit" class="btn-outline-viola"><i class="bi bi-people me-1"></i>Mostra partecipanti</button>
+                                </form>
+                                <form action="chat_lobby.php" method="post" class="m-0">
+                                    <input type="hidden" name="id_lobby_scelta" value="<?php echo $id_lobby; ?>">
+                                    <button type="submit" class="btn-outline-viola"><i class="bi bi-chat-dots me-1"></i>Chat Lobby attiva</button>
+                                </form>
+                                <form action="disiscrizione_lobby.php" method="post" class="m-0">
+                                    <input type="hidden" name="id_lobby_scelta" value="<?php echo $id_lobby; ?>">
+                                    <button type="submit" class="btn-outline-rosso"><i class="bi bi-x-circle me-1"></i>Cancella iscrizione</button>
+                                </form>
+                            </div>
+
                         </div>
-                    ";
-                    echo $string_lobby;
-                }
-            }else{
-                echo "<h3>Non stai partecipando a nessuna Lobby al momento</h3>";
-            }
+                    </div>
+                    <?php } ?>
+                </div>
+            <?php } else { ?>
+                <div class="card lobby-card text-center p-5">
+                    <div class="icon-circle mx-auto mb-3"><i class="bi bi-calendar-x"></i></div>
+                    <h3 class="h5 fw-semibold mb-1">Non stai partecipando a nessuna Lobby al momento</h3>
+                    <p class="text-muted mb-0">Esplora le Lobby disponibili per unirti ad un nuovo gruppo.</p>
+                </div>
+            <?php } ?>
 
-        ?>
-        <br>
-        <a href="../home.php">Torna indietro</a>
+        </div>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
     </body>
 </html>
