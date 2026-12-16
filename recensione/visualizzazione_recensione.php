@@ -90,7 +90,7 @@ $recensioni = $conn->query($query);
 
         <!-- 1. ISTOGRAMMA -->
         <section class="box">
-            <h2><span class="icona">★</span> Valutazioni (<?= $totale ?> voti)</h2>
+            <h2><span class="icona">★</span> Valutazioni esperienza Lobby (<?= $totale ?> voti)</h2>
             <div class="sommario">
                 <div class="media"><?= number_format($media, 1, ',', '') ?></div>
                 <small>media su 5</small>
@@ -109,7 +109,7 @@ $recensioni = $conn->query($query);
         <!-- 2. ELENCO RECENSIONI (anonime) -->
         <section class="box">
             <div class="testa">
-                <h2>Recensioni inviate</h2>
+                <h2>Recensioni sulla piattaforma</h2>
                 <a class="btn-recensione" href="recensione.php">Scrivi una recensione</a>
             </div>
             <?php if ($recensioni && $recensioni->num_rows > 0): ?>
