@@ -60,47 +60,109 @@
     ";
 
     $result = $conn->execute_query($sql,[$id_lobby_chat]);
+    $link_ritorno = !$scaduta ? 'visualizza_lobby_partecipate.php' : 'visualizza_lobby_scadute.php';
 ?>
 <html>
     <head>
         <title>Partecipanti Lobby</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">  </head>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+        <link rel="stylesheet" href="stile_mostra_partecipanti.css">
     </head>
     <body>
-        <h1>Partecipanti della Lobby</h1>
-        <div class='container'>
-            <?php
-                
-                $messaggio_html = "";
+        <!-- Barra di navigazione (uguale alla home) -->
+        <nav class="navbar navbar-expand-lg fixed-top app-navbar">
+            <div class="container-fluid">
 
-                foreach($result as $row){
+                <a class="navbar-brand m-0" href="../home.php">
+                    <img src="../logo.png" alt="UniConnect" class="navbar-logo">
+                </a>
 
-                    $email = $row['email'];
-                    $nome = $row['nome'];
-                    $cognome = $row['cognome'];
-                    $eta = $row['eta'];
-                    $corso = $row['corso'];
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipale" aria-controls="menuPrincipale" aria-expanded="false" aria-label="Apri il menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
 
-                    $messaggio_html = "
-                        <div class='container' width=100%>
-                            <h5>$nome $cognome $email</h5>
-                            <p>$eta anni | $corso</p>
+                <div class="collapse navbar-collapse" id="menuPrincipale">
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
+                        <li class="nav-item">
+                            <a class="nav-link-account text-decoration-none" href="../operazioni_account/visualizzazione_account.php">
+                                <i class="bi bi-person-circle fs-5"></i>Account
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="btn-logout text-decoration-none" href="../logout.php">
+                                <i class="bi bi-box-arrow-right"></i>Logout
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </nav>
+
+        <header class="header-sezione">
+            <div class="container app-container">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 text-center text-md-start">
+                    <div>
+                        <h1 class="titolo-pagina mb-1">Partecipanti della Lobby</h1>
+                        <p class="sottotitolo-pagina mb-0">
+                            <?php echo $result->num_rows; ?> <?php echo ($result->num_rows == 1) ? 'studente iscritto' : 'studenti iscritti'; ?>
+                        </p>
+                    </div>
+                    <a href="<?php echo $link_ritorno; ?>" class="btn-indietro text-decoration-none">
+                        <i class="bi bi-arrow-left"></i>Torna alle Lobby
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Lista partecipanti -->
+        <main class="container app-container py-4">
+            <div class="row g-3">
+                <?php
+                    foreach($result as $row){
+                        $email = htmlspecialchars($row['email']);
+                        $nome = htmlspecialchars($row['nome']);
+                        $cognome = htmlspecialchars($row['cognome']);
+                        $eta = htmlspecialchars($row['eta']);
+                        $corso = htmlspecialchars($row['corso']);
+
+                        // Iniziali per l'avatar circolare
+                        $iniziali = strtoupper(substr($row['nome'], 0, 1) . substr($row['cognome'], 0, 1));
+                        $is_you = ($row['email'] === $email_utente);
+
+                        echo "
+                        <div class='col-12 col-md-6'>
+                            <div class='card card-partecipante h-100'>
+                                <div class='card-body d-flex align-items-center gap-3'>
+                                    <div class='avatar-studente'>$iniziali</div>
+                                    <div class='flex-grow-1 min-w-0'>
+                                        <div class='d-flex align-items-center flex-wrap gap-2 mb-1'>
+                                            <h5 class='nome-studente mb-0'>$nome $cognome</h5>" .
+                                            ($is_you ? "<span class='badge rounded-pill badge-tu'>Tu</span>" : "") . "
+                                        </div>
+                                        <div class='email-studente text-truncate mb-2'>
+                                            <i class='bi bi-envelope me-1'></i>$email
+                                        </div>
+                                        <div class='d-flex flex-wrap gap-2'>
+                                            <span class='badge rounded-pill badge-info-studente'>
+                                                <i class='bi bi-mortarboard-fill me-1'></i>$corso
+                                            </span>
+                                            <span class='badge rounded-pill badge-info-studente'>
+                                                <i class='bi bi-calendar3 me-1'></i>$eta anni
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                    ";
-                    
-                    echo $messaggio_html;
-                }
-
-            ?>
-        </div>
-
-        <?php
-
-            if(!$scaduta){
-                echo "<a href='visualizza_lobby_partecipate.php'>Torna indietro</a>";
-            }else{
-                echo "<a href='visualizza_lobby_scadute.php'>Torna indietro</a>";
-            }          
-        ?>
+                        ";
+                    }
+                ?>
+            </div>
+        </main>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
     </body>
 </html>

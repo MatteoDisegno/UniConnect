@@ -1,0 +1,218 @@
+:root {
+        --viola: #6d28d9;
+        --viola-chiaro: #ede9fe;
+        --azzurro: #0284c7;
+        --sfondo: #f8fafc;
+        --bordo: #e2e8f0;
+        --testo: #1e293b;
+        --testo-muted: #64748b;
+        --altezza-navbar: 72px;
+        --margine-navbar: 2.5rem;
+    }
+
+body {
+    background-color: var(--sfondo);
+    min-height: 100vh;
+    color: var(--testo);
+    padding-top: var(--altezza-navbar);
+}
+
+.app-container {
+    max-width: 1200px;
+}
+
+/*barra di navigazione in alto*/
+.app-navbar {
+    min-height: var(--altezza-navbar);
+    padding: 0;
+    background-color: rgba(255, 255, 255, .92);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 2px 12px rgba(15, 23, 42, .08);
+}
+
+.app-navbar > .container-fluid {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+}
+
+/* Linea sottile con il gradiente del logo lungo il bordo inferiore */
+.app-navbar::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--viola), var(--azzurro));
+}
+
+.navbar-logo {
+    height: 48px;
+    width: auto;
+}
+
+/* Pulsante Logout */
+.btn-logout {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .55rem 1.25rem;
+    border: none;
+    border-radius: 50rem;
+    font-weight: 500;
+    background-color: #fee2e2;
+    color: #b91c1c;
+    transition: background-color .2s ease, color .2s ease;
+}
+
+.btn-logout:hover {
+    background-color: #dc2626;
+    color: #fff;
+}
+
+/* Pulsante Account */
+.app-navbar .nav-link-account {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .55rem 1.25rem;
+    border-radius: 50rem;
+    font-weight: 500;
+    color: var(--viola);
+    background-color: var(--viola-chiaro);
+    transition: background-color .2s ease, color .2s ease;
+}
+
+.app-navbar .nav-link-account:hover {
+    background-color: var(--viola);
+    color: #fff;
+}
+
+.header-sezione {
+    background: transparent;
+    border-bottom: none;
+    padding: 2rem 0 0.75rem;
+}
+
+/* Intestazione e pulsanti */
+.btn-indietro {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .55rem 1.25rem;
+    border-radius: 50rem;
+    font-weight: 500;
+    color: var(--viola);
+    background-color: var(--viola-chiaro);
+    white-space: nowrap;
+    transition: background-color .2s ease, color .2s ease;
+}
+
+.btn-indietro:hover {
+    background-color: var(--viola);
+    color: #fff;
+}
+.titolo-pagina {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--testo);
+}
+
+.sottotitolo-pagina {
+    color: var(--testo-muted);
+    font-size: 0.95rem;
+}
+
+/* Card singolo partecipante */
+.card-partecipante {
+    background-color: #ffffff;
+    border: 1px solid #c4b5fd;
+    border-radius: 1rem;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card-partecipante:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(109, 40, 217, 0.1);
+    border-color: var(--viola);
+}
+
+.avatar-studente {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--viola), var(--azzurro));
+    box-shadow: 0 4px 10px rgba(109, 40, 217, 0.25);
+}
+
+.nome-studente {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--testo);
+}
+
+.email-studente {
+    font-size: 0.88rem;
+    color: var(--testo-muted);
+}
+
+.badge-tu {
+    background-color: var(--viola);
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.3em 0.65em;
+}
+
+.badge-info-studente {
+    background-color: #f1f5f9;
+    color: #334155;
+    border: 1px solid #e2e8f0;
+    font-weight: 500;
+    font-size: 0.78rem;
+    padding: 0.4em 0.75em;
+}
+
+/* Pulsante Torna indietro */
+.btn-torna {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.55rem 1.25rem;
+    border-radius: 50rem;
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--viola);
+    background-color: #ffffff;
+    border: 1.5px solid var(--viola);
+    box-shadow: 0 4px 12px rgba(109, 40, 217, 0.08);
+    transition: all 0.2s ease;
+}
+
+.btn-torna:hover {
+    background-color: var(--viola);
+    color: #ffffff;
+    box-shadow: 0 6px 16px rgba(109, 40, 217, 0.22);
+}
+
+/* DESKTOP (schermi da 992px in su) */
+@media (min-width: 992px) {
+    .app-navbar > .container-fluid {
+        padding-left: var(--margine-navbar);
+        padding-right: var(--margine-navbar);
+    }
+}
+
+/* MOBILE (menu a tendina della navbar) */
+@media (max-width: 991.98px) {
+    .app-navbar .navbar-collapse {
+        padding: 1rem 0;
+    }
+}
