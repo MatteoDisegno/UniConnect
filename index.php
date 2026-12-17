@@ -40,10 +40,10 @@
                         </p>
 
                         <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-3">
-                            <a class="btn-hero-principale text-decoration-none" href="#accedi" onclick="mostraMessaggio('Apertura pagina di login'); return false;">
+                            <a class="btn-hero-principale text-decoration-none" href="login/login_form.php">
                                 <i class="bi bi-box-arrow-in-right me-2"></i>Accedi
                             </a>
-                            <a class="btn-hero-secondario text-decoration-none" href="#registrati" onclick="mostraMessaggio('Apertura pagina di registrazione'); return false;">
+                            <a class="btn-hero-secondario text-decoration-none" href="registrazione/form_registrazione.php"">
                                 <i class="bi bi-person-plus me-2"></i>Registrati
                             </a>
                         </div>
