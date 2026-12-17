@@ -22,7 +22,7 @@
 
         <main class="flex-grow-1 d-flex align-items-center justify-content-center px-3">
             <div class="card-login">
-                <h1 class="titolo-login text-center mb-4">Benvenuto</h1>
+                <h1 class="titolo-login text-center mb-4">Autenticati</h1>
 
                 <form action="controllo_login.php" method="post">
 

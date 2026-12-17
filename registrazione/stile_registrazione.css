@@ -3,7 +3,12 @@
     --sfumatura: linear-gradient(135deg, #6d28d9, #0ea5e9);
 }
 
-body { background-color: #f4f6fb; }
+body {
+    background:
+        radial-gradient(circle at 12% 20%, rgba(109, 40, 217, .14), transparent 45%),
+        radial-gradient(circle at 88% 80%, rgba(14, 165, 233, .16), transparent 45%),
+        #f4f6fb;
+}
 
 .barra {
     background: #fff;
