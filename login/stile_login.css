@@ -1,0 +1,75 @@
+:root {
+    --viola: #6d28d9;
+    --azzurro: #0ea5e9;
+}
+
+body {
+    background:
+        radial-gradient(circle at 12% 20%, rgba(109, 40, 217, .14), transparent 45%),
+        radial-gradient(circle at 88% 80%, rgba(14, 165, 233, .16), transparent 45%),
+        #f4f6fb;
+}
+
+/* Barra con il logo e linea sfumata in basso */
+.barra {
+    background: #fff;
+    border-bottom: 3px solid;
+    border-image: linear-gradient(90deg, var(--viola), var(--azzurro)) 1;
+}
+.navbar-logo { height: 48px; width: auto; }
+
+/* Pulsanti arrotondati */
+.btn-login {
+    display: block;
+    padding: .75rem;
+    border-radius: 50rem;
+    font-weight: 600;
+    text-align: center;
+}
+.btn-pieno { color: #fff; background: linear-gradient(135deg, var(--viola), var(--azzurro)); }
+.btn-pieno:hover { opacity: .9; }
+.btn-contorno { color: var(--viola); border: 2px solid var(--viola); }
+.btn-contorno:hover { color: #fff; background: var(--viola); }
+
+.pagina-login {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Riquadro bianco centrato che contiene il form */
+.card-login {
+    width: 100%;
+    max-width: 420px;
+    padding: 2rem;
+    background: #fff;
+    border-radius: 1rem;
+    box-shadow: 0 1.25rem 2.5rem rgba(15, 23, 42, .15);
+}
+
+.titolo-login {
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.card-login .form-control {
+    border-radius: .75rem;
+    padding: .65rem .9rem;
+}
+
+.card-login .form-control:focus {
+    border-color: var(--viola);
+    box-shadow: 0 0 0 .25rem rgba(109, 40, 217, .2);
+}
+
+.card-login .form-check-input:checked {
+    background-color: var(--viola);
+    border-color: var(--viola);
+}
+
+/* Messaggio di errore: va a capo se è lungo */
+.errore-login {
+    border-radius: .75rem;
+    overflow-wrap: anywhere;
+}

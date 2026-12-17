@@ -22,17 +22,17 @@
     }else{
         
       //CONTROLLO DOMINIO
-      /* $dominio_email = strstr($email, '@'); 
+       /* $dominio_email = strstr($email, '@'); 
        if(strcmp($dominio,$dominio_email) != 0){
          $msg = "Indirizzo mail non valido!";
-         header('Location: form_registrazione.php?msg='.$msg);
+         header('Location: form_registrazione.php?msg_dom='.$msg);
          exit;
        } */
 
        //CONTROLLO ETA'
        if($eta <= 0) {
-         $msg = "Inserire età valida";
-         header('Location: form_registrazione.php?msg='.$msg);
+         $msg = "Inserire età valida!";
+         header('Location: form_registrazione.php?msg_eta='.$msg);
          exit;
        }
 
@@ -42,7 +42,7 @@
         $specialChars = preg_match('@[^\w]|_@', $password);
 
         if(!$uppercase || !$lowercase || !$number || !$specialChars || strlen($password) < 8) {
-            $msg = "La password non è abbastanza forte";
+            $msg = "La password non è abbastanza forte!";
             header('Location: form_registrazione.php?msg='.$msg);
             exit;
         }

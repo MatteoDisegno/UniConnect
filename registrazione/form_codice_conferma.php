@@ -6,13 +6,13 @@
     <title>Conferma account - UniConnect</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="style_codice_verifica.css">
+    <link rel="stylesheet" href="stile_codice_verifica.css">
 </head>
 <body>
 
     <!-- HEADER -->
     <header class="header-sito py-3 px-4">
-        <span class="logo">UniConnect</span>
+     <a><img src="../logo.png" alt="UniConnect" height="48"></a>
     </header>
 
     <div class="container py-4">
