@@ -19,9 +19,7 @@ body {
     max-width: 1200px;
 }
 
-/* ==========================================
-        BARRA DI NAVIGAZIONE (in alto)
-   ========================================== */
+/* BARRA DI NAVIGAZIONE */
 .app-navbar {
     min-height: var(--altezza-navbar);
     padding: 0;
@@ -89,18 +87,14 @@ body {
     color: #fff;
 }
 
-/* ==================
-    BOX DI BENVENUTO
-   ================== */
+/* BOX DI BENVENUTO */
 .hero {
     background: linear-gradient(135deg, var(--viola), var(--azzurro));
     color: #fff;
     border-radius: 1.25rem;
 }
 
-/* ====================
-    CARD DELLE AZIONI
-   ==================== */
+/* CARD DELLE AZIONI */
 .action-card {
     border: none;
     border-radius: 1rem;
@@ -133,18 +127,14 @@ body {
     color: #fff;
 }
 
-/* ==========================================
-    DISTANZA TRA BARRA DI NAVIGAZIONE E BOX
-   ========================================== */
+/* DISTANZA TRA BARRA DI NAVIGAZIONE E BOX */
 .pagina-home {
     padding-top: 2rem;      /* distanza dalla barra: cambia questo valore */
     padding-bottom: 1rem;
     justify-content: flex-start;
 }
 
-/* =================================
-   DESKTOP (schermi da 992px in su)
-   ================================= */
+/* DESKTOP (schermi da 992px in su) */
 @media (min-width: 992px) {
     .app-navbar > .container-fluid {
         padding-left: var(--margine-navbar);
@@ -179,26 +169,14 @@ body {
     }
 }
 
-/* Box di benvenuto più largo della riga di card (solo schermi grandi) */
-@media (min-width: 1300px) {
-    .hero {
-        margin-left: -6rem;     /* quanto esce a sinistra */
-        margin-right: -6rem;    /* quanto esce a destra */
-    }
-}
-
-/* ====================================================
-   MOBILE (menu a tendina della barra di navigazione)
-   ==================================================== */
+/* MOBILE (menu a tendina della barra di navigazione) */
 @media (max-width: 991.98px) {
     .app-navbar .navbar-collapse {
         padding: 1rem 0;
     }
 }
 
-/* ====================
-    MESSAGGI DI ERRORE
-   ==================== */
+/* MESSAGGI DI ERRORE */
 
 /* Sfondo scuro che copre lo schermo e centra il riquadro
    sia in orizzontale che in verticale */
