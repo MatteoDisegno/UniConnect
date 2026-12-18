@@ -25,7 +25,7 @@
             $mail->SMTPAuth = true; // Autenticazione SMTP
             $mail->Host = "smtp.gmail.com";
             $mail->Port = 587;
-            $mail->SMTPDebug  = 2;
+            $mail->SMTPDebug  = 3;
             $mail->Debugoutput = 'error_log';
             $mail->SMTPSecure = 'tls';
             $mail->Username = "uniconnect.assistance@gmail.com"; // Nome utente SMTP autenticato
