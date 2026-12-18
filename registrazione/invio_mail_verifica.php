@@ -25,7 +25,8 @@
             $mail->SMTPAuth = true; // Autenticazione SMTP
             $mail->Host = "smtp.gmail.com";
             $mail->Port = 587;
-            $mail->SMTPDebug  = 0;
+            $mail->SMTPDebug  = 2;
+            $mail->Debugoutput = 'error_log';
             $mail->SMTPSecure = 'tls';
             $mail->Username = "uniconnect.assistance@gmail.com"; // Nome utente SMTP autenticato
             $mail->Password = "ofidakclzuposmgq"; // Password account email con SMTP autenticato
@@ -43,7 +44,7 @@
                     echo "errore nell'invio della mail: ".$mail->ErrorInfo;
                     return false;
             }else{
-                    //echo "Tutto a posto";
+                    echo "Tutto a posto";
                     return true;
             }
         }else{
