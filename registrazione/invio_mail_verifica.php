@@ -33,6 +33,7 @@
             $mail->From     = "uniconnect.assistance@gmail.com";
             $mail->FromName = "UniConnect";
             $mail->AddAddress($email);
+            $mail->AddEmbeddedImage(__DIR__ . '/../logo.png', 'logo'); //Per permettere l'inserimento del logo
             $mail->IsHTML(true);
             $mail->Subject  =  $oggetto;
             $mail->Body     =  $messaggio;
@@ -69,9 +70,9 @@
     <table role='presentation' width='100%' cellpadding='0' cellspacing='0' style='background:#f4f6fb; font-family:Arial,sans-serif;'>
       <tr><td align='center' style='padding:24px 12px;'>
         <table role='presentation' width='100%' cellpadding='0' cellspacing='0' style='max-width:480px; background:#ffffff; border-radius:16px; overflow:hidden;'>
-          <tr><td align='center' bgcolor='#6d28d9' style='background:linear-gradient(135deg,#6d28d9,#0ea5e9); padding:24px; color:#ffffff; font-size:28px; font-weight:bold;'>
-            UniConnect
-          </td></tr>
+        <tr><td align='center' style='padding:24px; background:#ffffff; border-bottom:4px solid #6d28d9;'>
+        <img src='cid:logo' alt='UniConnect' width='300' style='max-width:100%; height:auto;'>
+        </td></tr>
           <tr><td align='center' style='padding:32px 24px; color:#334155; font-size:16px; line-height:1.5;'>
             <h2 style='margin:0 0 8px; color:#0f172a;'>Conferma il tuo account</h2>
             <p style='margin:0 0 24px;'>Inserisci questo codice per completare la registrazione:</p>
