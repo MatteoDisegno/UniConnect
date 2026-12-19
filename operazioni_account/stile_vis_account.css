@@ -1,0 +1,46 @@
+:root {
+    --viola: #6d28d9;
+    --sfumatura: linear-gradient(135deg, #6d28d9, #0ea5e9);
+}
+
+body { background-color: #f4f6fb; }
+
+.barra {
+    background: #fff;
+    border-bottom: 3px solid;
+    border-image: var(--sfumatura) 1;
+}
+
+.profilo {
+    max-width: 640px;
+    background: #fff;
+    border-radius: 1.25rem;
+    overflow: hidden;
+    box-shadow: 0 1rem 2rem rgba(15, 23, 42, .12);
+}
+
+.testata { color: #fff; background: var(--sfumatura); }
+.testata i { font-size: 4rem; }
+
+/* Etichetta a sinistra, valore a destra; vanno a capo se lo spazio è poco */
+.riga {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .5rem;
+    padding: .9rem 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+.riga span { color: #64748b; }
+.riga i { color: var(--viola); margin-right: .6rem; }
+.riga strong { overflow-wrap: anywhere; }
+
+.profilo .btn { border-radius: 50rem; padding: .55rem 1.25rem; font-weight: 600; }
+.btn-pieno { color: #fff; background: var(--sfumatura); border: 0; }
+.btn-pieno:hover { color: #fff; opacity: .9; }
+.btn-contorno { color: var(--viola); border: 2px solid var(--viola); }
+.btn-contorno:hover { color: #fff; background: var(--viola); border-color: var(--viola); }
+.btn-grigio { color: #334155; background: #e2e8f0; }
+.btn-grigio:hover { background: #cbd5e1; }
+.btn-rosso { color: #b91c1c; background: #fee2e2; }
+.btn-rosso:hover { color: #fff; background: #dc2626; }

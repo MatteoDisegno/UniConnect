@@ -7,17 +7,20 @@
     include("../connessione_db.inc");
 
 ?>
-<html>
-
+<!DOCTYPE html>
+<html lang="it">
   <head>
-     <title>Menù</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">  
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">  
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Menù</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="stile_vis_account.css">
   </head>
-  
-  <body class="bg-light">
 
-    <?php        
+  <body>
+
+    <?php
      $email = $_SESSION["email_utente"];
 
      $sql = "SELECT * FROM utente WHERE email = ? ";
@@ -30,51 +33,38 @@
      $corso = $row['corso'];
     ?>
 
-    <div class="container py-5">
-      <div class="row justify-content-center">
-        <div class="col-12 col-md-10 col-lg-8">
+    <header class="barra py-3 px-4">
+      <a href="../home.php"><img src="../logo.png" alt="UniConnect" height="48"></a>
+    </header>
 
-          <div class="card shadow-sm">
-            <div class="card-header text-center">
-              <h4 class="mb-0"><i class="bi bi-person-circle"></i> Visualizzazione dati</h4>
-            </div>
+    <main class="container py-4">
+      <div class="profilo mx-auto">
 
-            <ul class="list-group list-group-flush">
-              <li class="list-group-item d-flex justify-content-between">
-                <span class="fw-bold">Email</span>
-                <span><?php echo $email; ?></span>
-              </li>
-              <li class="list-group-item d-flex justify-content-between">
-                <span class="fw-bold">Nome</span>
-                <span><?php echo $nome; ?></span>
-              </li>
-              <li class="list-group-item d-flex justify-content-between">
-                <span class="fw-bold">Cognome</span>
-                <span><?php echo $cognome; ?></span>
-              </li>
-              <li class="list-group-item d-flex justify-content-between">
-                <span class="fw-bold">Età</span>
-                <span><?php echo $eta; ?></span>
-              </li>
-              <li class="list-group-item d-flex justify-content-between">
-                <span class="fw-bold">Corso di Studi</span>
-                <span><?php echo $corso; ?></span>
-              </li>
-            </ul>
-
-            <div class="card-footer d-flex justify-content-between">
-              <a class="btn btn-secondary" style="font-size:15px;" href="../home.php" role="button">Torna indietro</a>
-              <div>
-                <a class="btn btn-info" style="font-size:15px;" href="form_cambio_password.php" role="button">Cambia Password</a> 
-                <a class="btn btn-warning" style="font-size:15px;" href="form_modifica_account.php" role="button">Modifica Account</a>
-                <a class="btn btn-danger" style="font-size:15px;" href="avviso_elimina_account.php" role="button">Elimina Account</a>
-              </div>
-            </div>
-          </div>
-
+        <div class="testata text-center p-4">
+          <i class="bi bi-person-circle"></i>
+          <h1 class="h3 fw-bold mb-0">Visualizzazione dati</h1>
         </div>
-      </div>
-    </div>
-  </body>
 
+        <ul class="list-unstyled px-4 mb-0">
+          <li class="riga"><span><i class="bi bi-envelope"></i>Email</span><strong><?php echo $email; ?></strong></li>
+          <li class="riga"><span><i class="bi bi-person"></i>Nome</span><strong><?php echo $nome; ?></strong></li>
+          <li class="riga"><span><i class="bi bi-person-vcard"></i>Cognome</span><strong><?php echo $cognome; ?></strong></li>
+          <li class="riga"><span><i class="bi bi-cake2"></i>Età</span><strong><?php echo $eta; ?></strong></li>
+          <li class="riga"><span><i class="bi bi-mortarboard"></i>Corso di Studi</span><strong><?php echo $corso; ?></strong></li>
+        </ul>
+
+        <div class="p-4">
+          <div class="d-grid gap-2 d-sm-flex mb-3">
+            <a class="btn btn-pieno flex-fill" href="form_modifica_account.php"><i class="bi bi-pencil me-2"></i>Modifica Account</a>
+            <a class="btn btn-contorno flex-fill" href="form_cambio_password.php"><i class="bi bi-key me-2"></i>Cambia Password</a>
+          </div>
+          <div class="d-flex justify-content-between flex-wrap gap-2">
+            <a class="btn btn-grigio" href="../home.php"><i class="bi bi-arrow-left me-2"></i>Torna indietro</a>
+            <a class="btn btn-rosso" href="avviso_elimina_account.php"><i class="bi bi-trash me-2"></i>Elimina Account</a>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </body>
 </html>
