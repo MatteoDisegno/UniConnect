@@ -19,7 +19,7 @@ $pw = $row['password'];
 
 if(strcmp($hashed_password_attuale, $pw) != 0){
     $msg = "Password errata";
-    header('Location: form_cambio_password.php?msg='.$msg);
+    header('Location: form_cambio_password.php?msg_err='.$msg);
     exit;
 }
 
@@ -33,15 +33,15 @@ $lowercase = preg_match('@[a-z]@', $password);
 $number    = preg_match('@[0-9]@', $password);
 $specialChars = preg_match('@[^\w]|_@', $password);
 
-if(strcmp($password,$password_ripetuta) != 0){
-    $msg = "Errore nella Conferma Password";
-    header('Location: form_cambio_password.php?msg='.$msg);
+if(!$uppercase || !$lowercase || !$number || !$specialChars || strlen($password) < 8) {
+    $msg = "La password non è abbastanza forte";
+    header('Location: form_cambio_password.php?msg_pw='.$msg);
     exit;
 }
 
-if(!$uppercase || !$lowercase || !$number || !$specialChars || strlen($password) < 8) {
-    $msg = "La password non è abbastanza forte";
-    header('Location: form_cambio_password.php?msg='.$msg);
+if(strcmp($password,$password_ripetuta) != 0){
+    $msg = "Errore nella conferma password";
+    header('Location: form_cambio_password.php?msg_conf='.$msg);
     exit;
 }
 

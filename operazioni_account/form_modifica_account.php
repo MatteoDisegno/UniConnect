@@ -12,7 +12,7 @@
     <title>Modifica dati</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="stile_modifica_account.css">
+    <link rel="stylesheet" href="stile_modifica_account.css?v=2">
    </head>
    <body>
 
@@ -31,8 +31,10 @@
 
       ?>
 
-      <header class="barra py-3 px-4">
+      <header class="barra py-3 px-4 d-flex align-items-center justify-content-between">
         <a href="../home.php"><img src="../logo.png" alt="UniConnect" height="48"></a>
+        <a class="btn-logout text-decoration-none" href="../logout.php">
+          <i class="bi bi-box-arrow-right"></i>Logout</a>
       </header>
 
       <main class="container py-4">

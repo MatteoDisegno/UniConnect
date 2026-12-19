@@ -1,0 +1,44 @@
+:root {
+    --viola: #6d28d9;
+    --sfumatura: linear-gradient(135deg, #6d28d9, #0ea5e9);
+}
+
+body { background-color: #f4f6fb; }
+
+.barra {
+    background: #fff;
+    border-bottom: 3px solid;
+    border-image: var(--sfumatura) 1;
+}
+
+/* Riquadro con bordo rosso a sinistra: segnala un'azione pericolosa */
+.avviso {
+    max-width: 460px;
+    padding: 2rem;
+    background: #fff;
+    border-left: 8px solid #dc2626;
+    border-radius: 1.25rem;
+    box-shadow: 0 1rem 2rem rgba(15, 23, 42, .12);
+}
+
+.icona-allarme {
+    width: 88px;
+    height: 88px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #fee2e2;
+    color: #dc2626;
+    font-size: 2.6rem;
+}
+
+.avviso .btn {
+    border-radius: 50rem;
+    padding: .7rem 1.25rem;
+    font-weight: 600;
+}
+.btn-pieno { color: #fff; background: var(--sfumatura); border: 0; }
+.btn-pieno:hover { color: #fff; opacity: .9; }
+.btn-elimina { color: #b91c1c; background: #fee2e2; border: 0; }
+.btn-elimina:hover { color: #fff; background: #dc2626; }
