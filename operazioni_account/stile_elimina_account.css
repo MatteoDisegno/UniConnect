@@ -65,23 +65,6 @@ body {
     color: #fff;
 }
 
-.app-navbar .nav-link-account {
-    display: inline-flex;
-    align-items: center;
-    gap: .5rem;
-    padding: .55rem 1.25rem;
-    border-radius: 50rem;
-    font-weight: 500;
-    color: var(--viola);
-    background-color: var(--viola-chiaro);
-    transition: background-color .2s ease, color .2s ease;
-}
-
-.app-navbar .nav-link-account:hover {
-    background-color: var(--viola);
-    color: #fff;
-}
-
 /* Centratura verticale della card */
 .errore-pagina {
     display: flex;

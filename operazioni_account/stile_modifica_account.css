@@ -1,50 +1,172 @@
 :root {
     --viola: #6d28d9;
+    --viola-chiaro: #f3e8ff;
+    --azzurro: #0ea5e9;
+    --sfondo: #f4f6fb;
     --sfumatura: linear-gradient(135deg, #6d28d9, #0ea5e9);
+    --altezza-navbar: 76px;
+    --margine-navbar: 2.5rem;
 }
 
-body { background-color: #f4f6fb; }
-
-.barra {
-    background: #fff;
-    border-bottom: 3px solid;
-    border-image: var(--sfumatura) 1;
+body {
+    background: linear-gradient(135deg, #f5f3ff 0%, #f8fafc 45%, #e0f2fe 100%);
+    min-height: 100vh;
+    font-size: 1rem;
+    padding-top: var(--altezza-navbar);
 }
 
+.app-container {
+    max-width: 1200px;
+}
+
+/* Barra di navigazione fissa */
+.app-navbar {
+    min-height: var(--altezza-navbar);
+    padding: 0;
+    background-color: rgba(255, 255, 255, .92);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 2px 12px rgba(15, 23, 42, .08);
+}
+
+.app-navbar > .container-fluid {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+}
+
+.app-navbar::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--viola), var(--azzurro));
+}
+
+.navbar-logo {
+    height: 48px;
+    width: auto;
+}
+
+/* Pulsante Logout */
 .btn-logout {
     display: inline-flex;
     align-items: center;
     gap: .5rem;
     padding: .55rem 1.25rem;
+    border: none;
     border-radius: 50rem;
     font-weight: 500;
     background-color: #fee2e2;
     color: #b91c1c;
+    transition: background-color .2s ease, color .2s ease;
 }
-.btn-logout:hover { color: #fff; background-color: #dc2626; }
 
+.btn-logout:hover {
+    color: #fff;
+    background-color: #dc2626;
+}
+
+/* Centratura verticale della card sotto la navbar */
+.profilo-pagina {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - var(--altezza-navbar));
+    padding: 1.5rem 1rem;
+}
+
+/* Card compatta e proporzionata */
 .riquadro {
-    max-width: 640px;
+    width: 100%;
+    max-width: 560px;
     background: #fff;
+    border: 1px solid #e2e8f0;
     border-radius: 1.25rem;
     overflow: hidden;
-    box-shadow: 0 1rem 2rem rgba(15, 23, 42, .12);
+    box-shadow: 0 12px 32px rgba(15, 23, 42, .08);
 }
 
-.testata { color: #fff; background: var(--sfumatura); }
+.testata {
+    color: #fff;
+    background: var(--sfumatura);
+    padding: 1.75rem 1.5rem;
+}
 
+.testata i {
+    font-size: 3rem;
+    line-height: 1;
+    display: inline-block;
+    margin-bottom: .5rem;
+}
 
-.riquadro .btn { border-radius: 50rem; padding: .55rem 1.25rem; font-weight: 600; }
-.btn-pieno { color: #fff; background: var(--sfumatura); border: 0; }
-.btn-pieno:hover { color: #fff; opacity: .9; }
-.btn-contorno { color: var(--viola); border: 2px solid var(--viola); }
-.btn-contorno:hover { color: #fff; background: var(--viola); border-color: var(--viola); }
-.btn-grigio { color: #334155; background: #e2e8f0; }
-.btn-grigio:hover { background: #cbd5e1; }
+/* Etichette con icone */
+.form-label {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    font-weight: 500;
+    font-size: .9rem;
+    color: #475569;
+    margin-bottom: .35rem;
+}
 
-.form-control, .errore { border-radius: .75rem; }
+.form-label i {
+    color: var(--viola);
+    font-size: 1rem;
+}
+
+/* Campi del form */
+.form-control,
+.errore {
+    border-radius: .75rem;
+    padding: .55rem .85rem;
+    font-size: .95rem;
+}
+
 .form-control:focus {
     border-color: var(--viola);
     box-shadow: 0 0 0 .25rem rgba(109, 40, 217, .18);
 }
-.errore { overflow-wrap: anywhere; }
+
+.form-control:disabled {
+    background-color: #f1f5f9;
+    color: #64748b;
+}
+
+.errore {
+    overflow-wrap: anywhere;
+}
+
+/* Pulsanti */
+.riquadro .btn {
+    border-radius: 50rem;
+    padding: .55rem 1.25rem;
+    font-weight: 600;
+    font-size: .92rem;
+    transition: all .2s ease;
+}
+
+.btn-pieno { color: #fff; background: var(--sfumatura); border: 0; }
+.btn-pieno:hover { color: #fff; opacity: .92; transform: translateY(-1px); }
+
+.btn-contorno { color: var(--viola); border: 2px solid var(--viola); background: #fff; }
+.btn-contorno:hover { color: #fff; background: var(--viola); border-color: var(--viola); }
+
+.btn-grigio { color: #334155; background: #e2e8f0; border: 0; }
+.btn-grigio:hover { background: #cbd5e1; }
+
+/* DESKTOP */
+@media (min-width: 992px) {
+    .app-navbar > .container-fluid {
+        padding-left: var(--margine-navbar);
+        padding-right: var(--margine-navbar);
+    }
+}
+
+/* MOBILE */
+@media (max-width: 991.98px) {
+    .app-navbar .navbar-collapse {
+        padding: 1rem 0;
+    }
+}

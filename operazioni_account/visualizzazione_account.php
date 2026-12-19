@@ -7,8 +7,7 @@
     include("../connessione_db.inc");
 
 ?>
-<!DOCTYPE html>
-<html lang="it">
+<html>
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -33,29 +32,48 @@
      $corso = $row['corso'];
     ?>
 
-  <header class="barra py-3 px-4 d-flex align-items-center justify-content-between">
-    <a href="../home.php"><img src="../logo.png" alt="UniConnect" height="48"></a>
-    <a class="btn-logout text-decoration-none" href="../logout.php">
-      <i class="bi bi-box-arrow-right"></i>Logout</a>
-  </header>
+    <!-- Barra di navigazione (uguale alla home e pagina errore) -->
+    <nav class="navbar navbar-expand-lg fixed-top app-navbar">
+        <div class="container-fluid">
 
-    <main class="container py-4">
-      <div class="profilo mx-auto">
+            <a class="navbar-brand m-0" href="../home.php">
+                <img src="../logo.png" alt="UniConnect" class="navbar-logo">
+            </a>
 
-        <div class="testata text-center p-4">
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipale" aria-controls="menuPrincipale" aria-expanded="false" aria-label="Apri il menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menuPrincipale">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
+                    <li class="nav-item">
+                        <a class="btn-logout text-decoration-none" href="../logout.php">
+                            <i class="bi bi-box-arrow-right"></i>Logout
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+
+    <main class="container profilo-pagina">
+      <div class="profilo">
+
+        <div class="testata text-center">
           <i class="bi bi-person-circle"></i>
-          <h1 class="h3 fw-bold mb-0">Visualizzazione dati</h1>
+          <h1 class="h4 fw-bold mb-0">Visualizzazione dati</h1>
         </div>
 
-        <ul class="list-unstyled px-4 mb-0">
-          <li class="riga"><span><i class="bi bi-envelope"></i>Email</span><strong><?php echo $email; ?></strong></li>
-          <li class="riga"><span><i class="bi bi-person"></i>Nome</span><strong><?php echo $nome; ?></strong></li>
-          <li class="riga"><span><i class="bi bi-person-vcard"></i>Cognome</span><strong><?php echo $cognome; ?></strong></li>
-          <li class="riga"><span><i class="bi bi-cake2"></i>Età</span><strong><?php echo $eta; ?></strong></li>
-          <li class="riga"><span><i class="bi bi-mortarboard"></i>Corso di Studi</span><strong><?php echo $corso; ?></strong></li>
+        <ul class="list-unstyled px-4 py-2 mb-0">
+          <li class="riga"><span><i class="bi bi-envelope"></i>Email</span><strong><?php echo htmlspecialchars($email); ?></strong></li>
+          <li class="riga"><span><i class="bi bi-person"></i>Nome</span><strong><?php echo htmlspecialchars($nome); ?></strong></li>
+          <li class="riga"><span><i class="bi bi-person-vcard"></i>Cognome</span><strong><?php echo htmlspecialchars($cognome); ?></strong></li>
+          <li class="riga"><span><i class="bi bi-cake2"></i>Età</span><strong><?php echo htmlspecialchars($eta); ?></strong></li>
+          <li class="riga"><span><i class="bi bi-mortarboard"></i>Corso di Studi</span><strong><?php echo htmlspecialchars($corso); ?></strong></li>
         </ul>
 
-        <div class="p-4">
+        <div class="p-4 pt-3">
           <div class="d-grid gap-2 d-sm-flex mb-3">
             <a class="btn btn-pieno flex-fill" href="form_modifica_account.php"><i class="bi bi-pencil me-2"></i>Modifica Account</a>
             <a class="btn btn-contorno flex-fill" href="form_cambio_password.php"><i class="bi bi-key me-2"></i>Cambia Password</a>
@@ -68,5 +86,6 @@
 
       </div>
     </main>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
   </body>
 </html>
