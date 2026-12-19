@@ -28,11 +28,11 @@
     $ora_fine = $conn->real_escape_string($_POST['ora_fine']);
 
     //Controlli sulla capienza (sebbene ci sono gli stessi limiti nel form_lobby.php)
-    if($capienza<5){
+    if($capienza<3){
         header("Location: form_lobby.php?err_msg_code=1");
         exit();
     }
-    if($capienza>50){
+    if($capienza>25){
         header("Location: form_lobby.php?err_msg_code=2");
         exit();
     }

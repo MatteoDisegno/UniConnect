@@ -35,10 +35,10 @@
             $codice = $_GET["err_msg_code"];
             switch($codice){
                case 1:
-                  $contenuto = "La capienza della lobby non può essere più piccola di 5!";
+                  $contenuto = "La capienza della lobby non può essere più piccola di 3!";
                   break;
                case 2:
-                  $contenuto = "La capienza della lobby non può essere più grande di 50!";
+                  $contenuto = "La capienza della lobby non può essere più grande di 25!";
                   break;
                case 3:
                   $contenuto = "Non puoi programmare una Lobby nel passato!";
@@ -89,8 +89,8 @@
             </select>
 
             <div class="form-group">
-               <label for="capienza">Capienza (Tra 5 e 50)</label>
-               <input type="number" class="form-control" min="5" max="50" name="capienza" placeholder="Inserire capienza" required>
+               <label for="capienza">Capienza (Tra 3 e 25)</label>
+               <input type="number" class="form-control" min="3" max="25" name="capienza" placeholder="Inserire capienza" required>
             </div>  
 
             <div class="form-group">
