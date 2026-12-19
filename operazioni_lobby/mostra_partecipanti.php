@@ -60,7 +60,13 @@
     ";
 
     $result = $conn->execute_query($sql,[$id_lobby_chat]);
-    $link_ritorno = !$scaduta ? 'visualizza_lobby_partecipate.php' : 'visualizza_lobby_scadute.php';
+
+    //Destinazione del pulsante "Torna alle Lobby"
+    if(!$scaduta){
+        $link_ritorno = "visualizza_lobby_partecipate.php";
+    }else{
+        $link_ritorno = "visualizza_lobby_scadute.php";
+    }
 ?>
 <html>
     <head>

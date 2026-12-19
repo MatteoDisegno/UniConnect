@@ -33,12 +33,31 @@
     //echo $sql;
 
     $result = $conn->execute_query($sql,[$id_lobby_chat]);
+
+    //Destinazione del pulsante "Torna alle Lobby"
+    if(!$scaduta){
+        $link_indietro = "visualizza_lobby_partecipate.php";
+    }else{
+        $link_indietro = "visualizza_lobby_scadute.php";
+    }
+
+    function formattaOra($ora) {
+    $o = new DateTime($ora);
+    return $o->format("H:i");
+    } 
+            
+    function formattaData($data) {
+        $d = new DateTime($data);
+        return $d->format("d/m/Y");
+    }
 ?>
 <html>
     <head>
         <title>Chat Lobby attiva</title>
-
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous" /> 
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
         <link rel="stylesheet" href="stile_chat.css" />
         <script>
             function set_scroll_bar(){
@@ -48,81 +67,131 @@
         </script>
     </head>
     <body onload="set_scroll_bar();">
-        <h1>Chat Lobby</h1>
-        <div class='container chat' id='chat'>
-        <?php
-            
-            $messaggio_html = "";
+        <!-- Barra di navigazione -->
+        <nav class="navbar navbar-expand-lg fixed-top app-navbar">
+            <div class="container-fluid">
 
-            if($result->num_rows>0){
-                foreach($result as $row){
-                    $email = $row['email'];
+                <a class="navbar-brand m-0" href="../home.php">
+                    <img src="../logo.png" alt="UniConnect" class="navbar-logo">
+                </a>
 
-                    //Controllo se l'account è stato eliminato
-                    if(is_null($email)){
-                        $email = "";
-                        $nome = "[ Utente Eliminato ]";
-                        $cognome = "";
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipale" aria-controls="menuPrincipale" aria-expanded="false" aria-label="Apri il menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="menuPrincipale">
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
+                        <li class="nav-item">
+                            <a class="nav-link-account text-decoration-none" href="../operazioni_account/visualizzazione_account.php">
+                                <i class="bi bi-person-circle fs-5"></i>Account
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="btn-logout text-decoration-none" href="../logout.php">
+                                <i class="bi bi-box-arrow-right"></i>Logout
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </nav>
+
+        <div class="container app-container pt-3 pb-4 pt-lg-4 pb-lg-5">
+          <div class="chat-colonna">
+
+            <!-- Intestazione pagina -->
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                <div>
+                    <h1 class="h2 fw-bold mb-1">Chat Lobby</h1>
+                    <p class="text-muted mb-0">
+                        <?php if(!$scaduta){ echo "Scrivi ai partecipanti della lobby"; } else { echo "Rileggi la chat della Lobby conclusa"; } ?>
+                    </p>
+                </div>
+                <a href="<?php echo $link_indietro; ?>" class="btn-indietro text-decoration-none">
+                    <i class="bi bi-arrow-left"></i>Torna alle Lobby
+                </a>
+            </div>
+
+            <div class="card chat-card">
+
+                <div class="chat-testata d-flex justify-content-between align-items-center gap-2">
+                    <h2 class="fw-bold mb-0"><i class="bi bi-chat-dots-fill me-2"></i>Messaggi</h2>
+                    <span class="badge rounded-pill badge-stato">
+                        <?php if(!$scaduta){ echo "Lobby attiva"; } else { echo "Lobby archiviata"; } ?>
+                    </span>
+                </div>
+
+                <div class="chat" id="chat">
+                <?php
+                    if($result->num_rows>0){
+                        foreach($result as $row){
+                            $email = $row['email'];
+
+                            //Controllo se l'account è stato eliminato
+                            if(is_null($email)){
+                                $email = "";
+                                $nome = "[Utente Eliminato]";
+                                $cognome = "";
+                            }else{
+                                $nome = htmlspecialchars($row['nome']);
+                                $cognome = htmlspecialchars($row['cognome']);
+                            }
+                            
+                            $testo = str_replace("\\r\\n","<br>",htmlspecialchars($row['testo']));
+                            $data_invio = htmlspecialchars($row['data_invio']);
+                            $ora_invio = htmlspecialchars($row['ora_invio']);
+                            $data_ora = formattaData($data_invio) . " | " . formattaOra($ora_invio);                                    
+
+                            //Controllo se il messaggio è scritto dall'utente o da qualcun'altro
+                            if($email == $_SESSION['email_utente']){
+                            ?>
+                                <div class="messaggio message_div_user">
+                                    <div class="message_cont message_cont_user">
+                                        <div class="messaggio-autore">Tu</div>
+                                        <div><?php echo $testo; ?></div>
+                                        <div class="messaggio-ora"><?php echo $data_ora; ?></div>
+                                    </div>
+                                </div>
+                            <?php   }else{ ?>
+                                <div class="messaggio message_div_friend">
+                                    <div class="message_cont message_cont_friend">
+                                        <div class="messaggio-autore"><?php echo "$nome $cognome"; ?> <small><?php echo htmlspecialchars($email); ?></small></div>
+                                        <div><?php echo $testo; ?></div>
+                                        <div class="messaggio-ora"><?php echo $data_ora; ?></div>
+                                    </div>
+                                </div>
+                            <?php
+                            }
+                        }
+                    //Caso in cui non sono presenti messaggi
                     }else{
-                        $nome = $row['nome'];
-                        $cognome = $row['cognome'];
-                    }
-                    
-                    $testo = str_replace("\\r\\n","<br>",($row['testo']));
-                    $data_invio = $row['data_invio'];
-                    $ora_invio = $row['ora_invio'];                                    
+                ?>
+                    <div class="chat-vuota">
+                        <div class="icon-circle mx-auto mb-3"><i class="bi bi-chat-square-text"></i></div>
+                        <h3 class="h5 fw-semibold mb-0">
+                            <?php if(!$scaduta){ echo "Nessuno ha ancora mandato un messaggio!"; } else { echo "Nessuno ha inviato messaggi in questa Lobby"; } ?>
+                        </h3>
+                    </div>
+                <?php } ?>
+                </div>
 
-                    //Controllo se il messaggio è scritto dall'utente o da qualcun'altro
-                    if($email == $_SESSION['email_utente']){
-                        $messaggio_html = "
-                            <div align='right' class='container message_div_user'>
-                                <h5>$nome $cognome</h5>
-                                <h5 class='message_cont message_cont_user'>$testo</h5>
-                                <p>$data_invio | $ora_invio</p>
-                            </div>
-                        ";
-                    }else{
-                        $messaggio_html = "
-                            <div align='left' class='container message_div_friend'>
-                                <h5>$nome $cognome $email</h5>
-                                <h5 class='message_cont message_cont_friend'>$testo</h5>
-                                <p>$data_invio | $ora_invio</p>
-                            </div>
-                        ";
-                    }        
-                    
-                    echo $messaggio_html;
-                }
-            //Caso in cui non sono presenti messaggi
-            }else{
-                if(!$scaduta){
-                    echo "<h3>Nessuno ha ancora mandato un messaggio... sii il primo!</h3>";
-                }else{
-                    echo "<h3>Nessuno ha inviato messaggi in questa Lobby</h3>";
-                }
-               
-            }
-        ?>
-        </div>      
-        <br>
-        <div class='container' width='100%' align='center'>
-        <?php
-            //Aggiunta della barra per scrivere messaggi se la lobby non è scaduta
-            if(!$scaduta){
-                echo "
-                    <form action='invia_messaggio.php' method='post'>
-                        <textarea name='testo_messaggio' rows='2' cols='100%' required autofocus></textarea>
-                        <input class='btn btn-primary' type='submit' value='Invia'>
-                    </form>
-                ";
-            }
+                <!-- Barra per scrivere messaggi (solo se la lobby non è scaduta) -->
+                <div class="chat-footer">
+                    <?php if(!$scaduta){ ?>
+                        <form action="invia_messaggio.php" method="post" class="d-flex align-items-center gap-2">
+                            <textarea class="form-control" name="testo_messaggio" rows="1" placeholder="Scrivi un messaggio..." required autofocus></textarea>
+                            <button type="submit" class="btn-viola"><i class="bi bi-send-fill"></i>Invia</button>
+                        </form>
+                    <?php } else { ?>
+                        <div class="chat-sola-lettura"><i class="bi bi-lock-fill"></i>Questa lobby è conclusa: non è più possibile inviare messaggi!</div>
+                    <?php } ?>
+                </div>
 
-            if(!$scaduta){
-                echo "<a class='btn btn-danger' href='visualizza_lobby_partecipate.php'>Torna indietro</a>";
-            }else{
-                echo "<a class='btn btn-danger' href='visualizza_lobby_scadute.php'>Torna indietro</a>";
-            }    
-        ?>
+            </div>
+
+          </div>
         </div>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
     </body>
 </html>

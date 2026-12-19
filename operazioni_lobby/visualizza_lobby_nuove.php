@@ -197,7 +197,7 @@
             <?php } else { ?>
                 <div class="card lobby-card text-center p-5">
                     <div class="icon-circle mx-auto mb-3"><i class="bi bi-calendar-plus"></i></div>
-                    <h3 class="h5 fw-semibold mb-1">Non c'è nessuna lobby a cui partecipare!</h3>
+                    <h3 class="h5 fw-semibold mb-1">Non c'è nessuna lobby a cui partecipare</h3>
                     <p class="text-muted mb-0">Creane una tu!</p>
                 </div>
             <?php } ?>
