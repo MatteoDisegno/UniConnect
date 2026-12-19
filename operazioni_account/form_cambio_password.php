@@ -88,7 +88,7 @@
             <button type="submit" class="btn btn-pieno w-100 mt-4 mb-2">Invia</button>
             <div class="d-flex gap-2">
               <button type="reset" class="btn btn-contorno flex-fill">Reset</button>
-              <a class="btn btn-grigio flex-fill" href="visualizzazione_account.php">Torna indietro</a>
+              <a class="btn btn-grigio flex-fill" href="visualizzazione_account.php"><i class="bi bi-arrow-left me-2"></i>Torna indietro</a>
             </div>
 
           </form>

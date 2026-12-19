@@ -14,35 +14,63 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="stile_elimina_account.css">
 </head>
-<body>
+    <body>
 
-    <header class="barra py-3 px-4 d-flex align-items-center justify-content-between">
-        <a href="../home.php"><img src="../logo.png" alt="UniConnect" height="48"></a>
-    </header>
+        <!-- Barra di navigazione (uguale alla home e pagina errore) -->
+        <nav class="navbar navbar-expand-lg fixed-top app-navbar">
+            <div class="container-fluid">
 
-    <main class="container py-5">
-        <div class="avviso mx-auto text-center">
-
-            <div class="icona-allarme mx-auto mb-3">
-                <i class="bi bi-exclamation-triangle-fill"></i>
-            </div>
-
-            <h1 class="h3 fw-bold">Vuoi davvero cancellare l'account?</h1>
-            <p class="text-muted mb-4">
-                Questa azione è irreversibile: tutti i tuoi dati verranno eliminati.
-            </p>
-
-            <div class="d-grid gap-2">
-                <a href="visualizzazione_account.php" class="btn btn-pieno">
-                    <i class="bi bi-arrow-left me-2"></i>Annulla
+                <a class="navbar-brand m-0" href="../home.php">
+                    <img src="../logo.png" alt="UniConnect" class="navbar-logo">
                 </a>
-                <a href="eliminazione_account.php" class="btn btn-elimina">
-                    <i class="bi bi-trash me-2"></i>Cancella l'account
-                </a>
+
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipale" aria-controls="menuPrincipale" aria-expanded="false" aria-label="Apri il menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="menuPrincipale">
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
+                        <li class="nav-item">
+                            <a class="btn-logout text-decoration-none" href="../logout.php">
+                                <i class="bi bi-box-arrow-right"></i>Logout
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
             </div>
+        </nav>
 
-        </div>
-    </main>
+        <main class="container app-container py-4 py-lg-5 errore-pagina">
+            <div class="errore-colonna">
 
-</body>
+                <div class="card errore-card text-center p-4 p-md-5">
+                    <div class="icon-circle-errore mx-auto mb-4">
+                        <i class="bi bi-exclamation-triangle-fill"></i>
+                    </div>
+                    <h1 class="h3 fw-bold mb-3">Vuoi davvero cancellare l'account?</h1>
+
+                    <div class="errore-callout mb-4" role="alert">
+                        <i class="bi bi-info-circle-fill"></i>
+                        <div>
+                            <div class="callout-etichetta">Attenzione:</div>
+                            <p class="callout-testo">Questa azione è irreversibile: tutti i tuoi dati verranno eliminati definitivamente.</p>
+                        </div>
+                    </div>
+
+                    <div class="errore-azioni d-grid gap-2">
+                        <a href="eliminazione_account.php" class="btn-elimina text-decoration-none">
+                            <i class="bi bi-trash-fill"></i>Cancella l'account
+                        </a>
+                        <a href="visualizzazione_account.php" class="btn-viola text-decoration-none">
+                            <i class="bi bi-arrow-left"></i>Annulla
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+    </body>
 </html>
