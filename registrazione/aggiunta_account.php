@@ -16,13 +16,12 @@
 
         //Stato account 1 = account attivo
 
-        //TO DO: sanitizzazione input
         $query = "INSERT INTO `utente`(`email`, `password`, `nome`, `cognome`, `eta`, `corso`, `stato_account`) 
-        VALUES ('$email','$hashed_password','$nome','$cognome',$eta,'$corso',1)";
+        VALUES (?, ?, ?, ? ,?, ? ,1)";
 
         echo "$query";
 
-        $conn->query($query);
+        $conn->execute_query($query,[$email,$hashed_password,$nome,$cognome,$eta,$corso]);
 
         unset($_SESSION['email_reg']);
         unset($_SESSION['password_reg']);

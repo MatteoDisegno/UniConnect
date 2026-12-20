@@ -1,0 +1,140 @@
+:root {
+    --viola: #6d28d9;
+    --azzurro: #0ea5e9;
+    --lilla-chiaro: #f3e8ff;
+    --sfumatura: linear-gradient(135deg, var(--viola), var(--azzurro));
+    --altezza-navbar: 76px;
+    --margine-navbar: 2.5rem;
+}
+
+body {
+    background-color: #f6f7fb;
+    padding-top: var(--altezza-navbar);
+}
+
+/* Barra di navigazione fissa*/
+.app-navbar {
+    min-height: var(--altezza-navbar);
+    padding: 0;
+    background-color: rgba(255, 255, 255, .92);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 2px 12px rgba(15, 23, 42, .08);
+}
+
+.app-navbar > .container-fluid {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+}
+
+.app-navbar::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--viola), var(--azzurro));
+}
+
+.navbar-logo {
+    height: 48px;
+    width: auto;
+    display: block;
+}
+
+/* Banner in alto */
+.banner {
+    background: var(--sfumatura);
+    color: white;
+    border-radius: 1.5rem;
+}
+
+@media (min-width: 1300px) {
+    .banner  {
+        margin-left: 24rem;
+        margin-right: 24rem;
+    }
+}
+
+/* Card bianca */
+.card-conferma {
+    border: none;
+    border-radius: 1.25rem;
+}
+
+/* Cerchio lilla dietro l'icona */
+.icona-cerchio {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--lilla-chiaro);
+    color: var(--viola);
+    font-size: 2.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+/* Campo di input */
+.form-control:focus {
+    border-color: var(--viola);
+    box-shadow: 0 0 0 0.25rem rgba(109, 40, 217, 0.15);
+}
+
+/* Pulsanti a pillola con icone centrate */
+.btn-viola,
+.btn-rosa {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50rem;
+    padding: .65rem 1.25rem;
+    font-weight: 600;
+    transition: all .2s ease;
+}
+
+.btn-viola {
+    background: var(--sfumatura);
+    color: #fff;
+    border: none;
+}
+
+.btn-viola:hover {
+    color: #fff;
+    opacity: 0.92;
+    transform: translateY(-1px);
+}
+
+.btn-rosa {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: none;
+}
+
+.btn-rosa:hover {
+    background: #dc2626;
+    color: #fff;
+}
+
+/* Messaggio di errore*/
+.errore {
+    background-color: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+    border-left: 4px solid #dc2626;
+    border-radius: .75rem;
+    padding: .75rem 1rem;
+    font-size: .88rem;
+    font-weight: 500;
+    width: fit-content;
+    max-width: 100%;
+    padding: .75rem 5rem;
+    overflow-wrap: anywhere;
+}
+
+.errore i {
+    color: #dc2626;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}

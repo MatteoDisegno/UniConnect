@@ -6,9 +6,9 @@
     $email = $_POST['email'];
     $password_inserita = $_POST['password'];
 
-    $sql = "SELECT * FROM utente WHERE email='$email'";
+    $sql = "SELECT * FROM utente WHERE email=?";
 
-    $result = $conn->query($sql);
+    $result = $conn->execute_query($sql,[$email]);
 
     if($result->num_rows >0){
         //ESISTE UN ACCOUNT CON LA MAIL INSERITA
