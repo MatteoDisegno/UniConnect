@@ -163,13 +163,26 @@ body {
     background-color: #fee2e2;
 }
 
-/* Errore dentro la card: riquadro staccato dalla testata */
-.form-card .alert-lobby {
-    margin: 1.25rem 1.5rem 0;
-    padding: .75rem 1.25rem;
+/* Messaggio di errore: Opzione 1 (bordo sinistro rosso) */
+.errore {
+    margin: 1.25rem 1.5rem -0.5rem;
+    padding: .75rem 4rem;
+    background-color: #fef2f2;
+    color: #991b1b;
     border: 1px solid #fecaca;
+    border-left: 4px solid #dc2626;
     border-radius: .75rem;
-    font-size: .95rem;
+    font-size: .88rem;
+    font-weight: 500;
+    width: fit-content;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.errore i {
+    color: #dc2626;
+    font-size: 1.1rem;
+    flex-shrink: 0;
 }
 
 /* CARD DEL FORM */

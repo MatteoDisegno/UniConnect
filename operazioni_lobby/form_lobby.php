@@ -109,9 +109,10 @@
                            $contenuto = "Ops...qualcosa è andato storto!";
                      }
                ?>
-               <div class="alert-lobby" role="alert">
-                  <i class="bi bi-exclamation-triangle-fill"></i><?php echo $contenuto; ?>
-               </div>
+                  <div class="alert alert-danger errore d-flex align-items-center mx-auto mb-0" role="alert">
+                     <i class="bi bi-exclamation-triangle-fill me-2 flex-shrink-0"></i>
+                     <span><?php echo $contenuto; ?></span>
+                  </div>
                <?php } ?>
 
                <form action="inserimento_lobby.php" method="post">
