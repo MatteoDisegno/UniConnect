@@ -31,6 +31,17 @@
 
                 <form action="controllo_login.php" method="post">
 
+                    <?php
+                        if(isset($_GET["err_msg"])){
+                            $contenuto = htmlspecialchars($_GET["err_msg"]);
+                            echo "
+                            <div class='alert alert-danger errore-login d-flex align-items-center mx-auto' role='alert'>
+                                <i class='bi bi-exclamation-triangle-fill me-2 flex-shrink-0'></i><span>$contenuto</span>
+                            </div>
+                            ";
+                        }
+                    ?>
+
                     <div class="mb-3">
                         <label for="email" class="form-label">
                             <i class="bi bi-envelope"></i>Indirizzo e-mail
@@ -47,17 +58,12 @@
                             <input type="checkbox" class="form-check-input" id="mostra" onclick="showPassword()">
                             <label class="form-check-label small text-muted" for="mostra">Mostra password</label>
                         </div>
-                        <?php
-                            if(isset($_GET["err_msg"])){
-                                $contenuto = htmlspecialchars($_GET["err_msg"]);
-                                echo "
-                                <div class='alert alert-danger errore-login mt-3 mb-0 d-flex align-items-center' role='alert'>
-                                    <i class='bi bi-exclamation-triangle-fill me-2 flex-shrink-0'></i><span>$contenuto</span>
-                                </div>
-                                ";
-                            }
-                        ?>
                     </div>
+
+                    <!-- <div class="text-center" class="btn btn-primary">
+                        <p>Non sei registrato? <a href="FormRegistrazione.php">Registrati!</a></p>
+                        <p>Hai dimenticato la password? <a href="Email_cambio_password.html">Cambia password</a></p>
+                    </div> -->
 
                     <button type="submit" class="btn-login btn-pieno border-0 w-100 mb-2">
                         <i class="bi bi-box-arrow-in-right me-2"></i>Invia
