@@ -68,7 +68,8 @@
         $link_ritorno = "visualizza_lobby_scadute.php";
     }
 ?>
-<html>
+<!DOCTYPE html>
+<html lang='it'>
     <head>
         <title>Partecipanti Lobby</title>
         <meta charset="UTF-8">

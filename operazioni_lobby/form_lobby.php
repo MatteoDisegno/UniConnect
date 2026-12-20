@@ -19,7 +19,8 @@
 
 ?>
 
-<html>
+<!DOCTYPE html>
+<html lang='it'>
    <head>
       <title>Crea Lobby</title>
       <meta charset="UTF-8">

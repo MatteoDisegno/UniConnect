@@ -55,7 +55,8 @@
     }
     
 ?>
-<html>
+<!DOCTYPE html>
+<html lang='it'>
     <head>
         <title>Lobby nuove</title>
         <meta charset="UTF-8">

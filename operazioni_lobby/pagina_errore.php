@@ -35,7 +35,8 @@
                 $contenuto = "Ops...qualcosa è andato storto!";
     }
 ?>
-<html>
+<!DOCTYPE html>
+<html lang='it'>
     <head>
         <title>Avviso errore</title>
         <meta charset="UTF-8">

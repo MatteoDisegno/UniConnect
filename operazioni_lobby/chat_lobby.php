@@ -51,7 +51,8 @@
         return $d->format("d/m/Y");
     }
 ?>
-<html>
+<!DOCTYPE html>
+<html lang='it'>
     <head>
         <title>Chat Lobby attiva</title>
         <meta charset="UTF-8">
