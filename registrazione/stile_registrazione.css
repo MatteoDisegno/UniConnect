@@ -1,6 +1,10 @@
 :root {
     --viola: #6d28d9;
+    --viola-chiaro: #f3e8ff;
+    --azzurro: #0ea5e9;
     --sfumatura: linear-gradient(135deg, #6d28d9, #0ea5e9);
+    --altezza-navbar: 76px;
+    --margine-navbar: 2.5rem;
 }
 
 body {
@@ -8,41 +12,180 @@ body {
         radial-gradient(circle at 12% 20%, rgba(109, 40, 217, .14), transparent 45%),
         radial-gradient(circle at 88% 80%, rgba(14, 165, 233, .16), transparent 45%),
         #f4f6fb;
+    padding-top: var(--altezza-navbar);
 }
 
-.barra {
-    background: #fff;
-    border-bottom: 3px solid;
-    border-image: var(--sfumatura) 1;
+.pagina-registrazione {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
+/* Barra di navigazione fissa*/
+.app-navbar {
+    min-height: var(--altezza-navbar);
+    padding: 0;
+    background-color: rgba(255, 255, 255, .92);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 2px 12px rgba(15, 23, 42, .08);
+}
+
+.app-navbar > .container-fluid {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+}
+
+.app-navbar::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--viola), var(--azzurro));
+}
+
+.navbar-logo {
+    height: 48px;
+    width: auto;
+    display: block;
+}
+
+/* Riquadro bianco centrato */
 .card-form {
-    max-width: 640px;
+    width: 100%;
+    max-width: 600px;
     padding: 2rem;
     background: #fff;
+    border: 1px solid #e2e8f0;
     border-radius: 1.25rem;
-    box-shadow: 0 1rem 2rem rgba(15, 23, 42, .12);
+    box-shadow: 0 12px 32px rgba(15, 23, 42, .1);
 }
 
-.form-control, .errore { border-radius: .75rem; }
+/* Icona circolare sopra il titolo */
+.icona-registrazione {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+    background: var(--viola-chiaro);
+    color: var(--viola);
+}
+
+.titolo-registrazione {
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+/* Etichette con icone */
+.form-label {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    font-weight: 500;
+    font-size: .9rem;
+    color: #475569;
+    margin-bottom: .35rem;
+}
+
+.form-label i {
+    color: var(--viola);
+    font-size: 1rem;
+}
+
+.form-control,
+.errore {
+    border-radius: .75rem;
+    padding: .6rem .9rem;
+    font-size: .95rem;
+}
+
 .form-control:focus {
     border-color: var(--viola);
     box-shadow: 0 0 0 .25rem rgba(109, 40, 217, .18);
 }
+
 .form-check-input:checked {
     background-color: var(--viola);
     border-color: var(--viola);
 }
-.errore { overflow-wrap: anywhere; }
 
-.btn-pieno, .btn-contorno, .btn-rosso {
-    border-radius: 50rem;
-    padding: .65rem;
-    font-weight: 600;
+.errore {
+    background-color: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+    border-left: 4px solid #dc2626;
+    border-radius: .75rem;
+    padding: .75rem 1rem;
+    font-size: .88rem;
+    font-weight: 500;
+    overflow-wrap: anywhere;
 }
-.btn-pieno { color: #fff; background: var(--sfumatura); border: 0; }
-.btn-pieno:hover { color: #fff; opacity: .9; }
-.btn-contorno { color: var(--viola); border: 2px solid var(--viola); }
-.btn-contorno:hover { color: #fff; background: var(--viola); border-color: var(--viola); }
-.btn-rosso { color: #b91c1c; background: #fee2e2; }
-.btn-rosso:hover { color: #fff; background: #dc2626; }
+
+.errore i {
+    color: #dc2626;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+/* Pulsanti arrotondati con icone centrate */
+.btn-pieno,
+.btn-contorno,
+.btn-rosso {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50rem;
+    padding: .65rem 1.25rem;
+    font-weight: 600;
+    font-size: .95rem;
+    transition: all .2s ease;
+}
+
+.btn-pieno {
+    color: #fff;
+    background: var(--sfumatura);
+    border: 0;
+}
+
+.btn-pieno:hover {
+    color: #fff;
+    opacity: .92;
+    transform: translateY(-1px);
+}
+
+.btn-contorno {
+    color: var(--viola);
+    border: 2px solid var(--viola);
+    background: #fff;
+}
+
+.btn-contorno:hover {
+    color: #fff;
+    background: var(--viola);
+    border-color: var(--viola);
+}
+
+.btn-rosso {
+    color: #b91c1c;
+    background: #fee2e2;
+    border: 0;
+}
+
+.btn-rosso:hover {
+    color: #fff;
+    background: #dc2626;
+}
+
+/* DESKTOP */
+@media (min-width: 992px) {
+    .app-navbar > .container-fluid {
+        padding-left: var(--margine-navbar);
+        padding-right: var(--margine-navbar);
+    }
+}
