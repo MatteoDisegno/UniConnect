@@ -1,0 +1,369 @@
+:root {
+    --viola: #6d28d9;
+    --viola-chiaro: #f3e8ff;
+    --azzurro: #0ea5e9;
+    --sfondo: #f4f6fb;
+    --altezza-navbar: 76px;
+    --margine-navbar: 2.5rem;      /* distanza del logo dal bordo */
+}
+
+html {
+    scroll-behavior: smooth;       /* il link "Come funziona" scorre in modo fluido */
+}
+
+body {
+    background-color: var(--sfondo);
+}
+
+.app-container {
+    max-width: 1200px;
+}
+
+/* BARRA SUPERIORE */
+.app-navbar {
+    min-height: var(--altezza-navbar);
+    padding: 0;
+    background-color: #fff;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, .08);
+}
+
+.app-navbar > .container-fluid {
+    flex-wrap: nowrap;             /* logo e pulsanti restano sulla stessa riga */
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+}
+
+/* Linea sottile con il gradiente del logo lungo il bordo inferiore */
+.app-navbar::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--viola), var(--azzurro));
+}
+
+.navbar-logo {
+    height: 48px;
+    width: auto;
+}
+
+/* Come funziona: voce di testo che porta alla sezione sotto */
+.nav-link-sezione {
+    padding: .55rem 1rem;
+    border-radius: 50rem;
+    font-weight: 500;
+    white-space: nowrap;
+    color: #334155;
+    transition: background-color .2s ease, color .2s ease;
+}
+
+.nav-link-sezione:hover {
+    background-color: var(--viola-chiaro);
+    color: var(--viola);
+}
+
+/* Registrati: contorno viola */
+.btn-registrati {
+    display: inline-flex;
+    align-items: center;
+    padding: .55rem 1.25rem;
+    border: 1px solid var(--viola);
+    border-radius: 50rem;
+    font-weight: 500;
+    color: var(--viola);
+    transition: background-color .2s ease, color .2s ease;
+}
+
+.btn-registrati:hover {
+    background-color: var(--viola);
+    color: #fff;
+}
+
+/* Accedi: pieno con gradiente */
+.btn-accedi {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .55rem 1.25rem;
+    border-radius: 50rem;
+    font-weight: 500;
+    color: #fff;
+    background: linear-gradient(135deg, var(--viola), var(--azzurro));
+    transition: opacity .2s ease, transform .2s ease;
+}
+
+.btn-accedi:hover {
+    color: #fff;
+    opacity: .9;
+    transform: translateY(-1px);
+}
+
+/* PRESENTAZIONE (hero) */
+.hero-index {
+    padding: 4.5rem 0 5rem;
+    background:
+        radial-gradient(circle at 12% 20%, rgba(109, 40, 217, .14), transparent 45%),
+        radial-gradient(circle at 88% 80%, rgba(14, 165, 233, .16), transparent 45%),
+        var(--sfondo);
+}
+
+.titolo-hero {
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 1.1rem;
+    color: #0f172a;
+}
+
+.i-cappello {
+    position: relative;
+    display: inline-block;
+    line-height: 1;
+}
+
+.cappello-i {
+    position: absolute;
+    top: -0.25em;               /* alza il cappello sopra la "ı" senza puntino */
+    left: 50%;
+    transform: translateX(-50%) rotate(-12deg);
+    font-size: 0.45em;
+    line-height: 1;
+    transform: translateX(-50%) scaleX(-1);
+    background: linear-gradient(90deg, var(--viola), var(--azzurro)); 
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    pointer-events: none;
+}
+
+.testo-gradiente {
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(90deg, var(--viola), var(--azzurro));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.sottotitolo-hero {
+    font-size: 1.15rem;
+    color: #475569;
+    margin-bottom: 2rem;
+    max-width: 34rem;
+}
+
+.btn-hero-principale,
+.btn-hero-secondario {
+    display: inline-flex;
+    align-items: center;
+    padding: .85rem 2rem;
+    border-radius: 50rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease, color .2s ease;
+}
+
+.btn-hero-principale {
+    color: #fff;
+    background: linear-gradient(135deg, var(--viola), var(--azzurro));
+    box-shadow: 0 .5rem 1.25rem rgba(109, 40, 217, .3);
+}
+
+.btn-hero-principale:hover {
+    color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 .75rem 1.5rem rgba(109, 40, 217, .4);
+}
+
+.btn-hero-secondario {
+    color: var(--viola);
+    background-color: #fff;
+    border: 2px solid var(--viola);
+}
+
+.btn-hero-secondario:hover {
+    color: #fff;
+    background-color: var(--viola);
+    transform: translateY(-3px);
+}
+
+/* Esempio di lobby (decorativo) */
+.anteprima-wrapper {
+    position: relative;
+    max-width: 420px;
+    margin: 0 auto;
+    padding-bottom: 1.5rem;
+}
+
+.anteprima-lobby {
+    background: #fff;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 1.25rem 2.5rem rgba(15, 23, 42, .15);
+    transform: rotate(-2deg);
+}
+
+.anteprima-testata {
+    padding: 1rem 1.25rem;
+    color: #fff;
+    background: linear-gradient(135deg, var(--viola), var(--azzurro));
+}
+
+.badge-categoria {
+    font-weight: 500;
+    background-color: rgba(255, 255, 255, .22);
+}
+
+.lobby-info {
+    list-style: none;
+    color: #475569;
+}
+
+.lobby-info li {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    margin-bottom: .4rem;
+}
+
+.lobby-info i {
+    color: var(--viola);
+    width: 1.25rem;
+    text-align: center;
+}
+
+.anteprima-stelle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: .9rem 1.25rem;
+    background-color: #faf5ff;
+    border-top: 1px solid var(--viola-chiaro);
+}
+
+.stelle-esempio {
+    font-size: 1.4rem;
+    color: #f59e0b;
+}
+
+.stelle-esempio .vuota {
+    color: #d1d5db;
+}
+
+.anteprima-chat {
+    position: absolute;
+    right: -1rem;
+    bottom: 0;
+    padding: .6rem 1.1rem;
+    border-radius: 50rem;
+    font-size: .9rem;
+    font-weight: 500;
+    color: var(--viola);
+    background: #fff;
+    box-shadow: 0 .75rem 1.5rem rgba(15, 23, 42, .18);
+}
+
+/* COME FUNZIONA */
+.sezione-funzioni {
+    padding: 4.5rem 0;
+    background-color: #fff;
+}
+
+.card-funzione {
+    border: none;
+    border-radius: 1rem;
+    background-color: var(--sfondo);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.card-funzione:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 .75rem 1.5rem rgba(109, 40, 217, .18);
+}
+
+.icon-circle {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    background-color: var(--viola-chiaro);
+    color: var(--viola);
+    transition: background-color .2s ease, color .2s ease;
+}
+
+.card-funzione:hover .icon-circle {
+    background: linear-gradient(135deg, var(--viola), var(--azzurro));
+    color: #fff;
+}
+
+/* PIÈ DI PAGINA */
+.footer-index {
+    padding: 1.5rem 1rem;
+    color: #64748b;
+    font-size: .95rem;
+    background-color: #fff;
+    border-top: 1px solid #e2e8f0;
+}
+
+/* DESKTOP / MOBILE */
+@media (min-width: 992px) {
+    .app-navbar > .container-fluid {
+        padding-left: var(--margine-navbar);
+        padding-right: var(--margine-navbar);
+    }
+}
+
+@media (max-width: 991.98px) {
+    .hero-index {
+        padding: 3rem 0 3.5rem;
+    }
+}
+
+/* Telefono: pulsanti della barra più compatti, così stanno accanto al logo */
+@media (max-width: 575.98px) {
+    .app-navbar > .container-fluid {
+        padding-left: .75rem;
+        padding-right: .75rem;
+    }
+
+    .navbar-logo {
+        height: 34px;
+    }
+
+    .nav-link-sezione,
+    .btn-registrati,
+    .btn-accedi {
+        padding: .4rem .6rem;
+        font-size: .85rem;
+    }
+
+    .app-navbar .gap-2 {
+        gap: .25rem !important;
+    }
+
+    .btn-accedi {
+        gap: .3rem;
+    }
+}
+
+/* Schermi stretti (sotto i 700px): logo sopra e pulsanti sotto, centrati,
+   così "Come funziona", "Registrati" e "Accedi" ci stanno tutti senza scorrere di lato */
+@media (max-width: 699.98px) {
+    .app-navbar > .container-fluid {
+        flex-wrap: wrap;
+        justify-content: center;
+        row-gap: .4rem;
+        padding-top: .6rem;
+        padding-bottom: .6rem;
+    }
+
+    .app-navbar > .container-fluid > div {
+        flex: 0 0 100%;
+        justify-content: center;
+    }
+}
