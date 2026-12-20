@@ -1,4 +1,5 @@
-<html>
+<!DOCTYPE html>
+<html lang='it'>
     <head>
         <title>Home Uniconnect</title>
             <meta charset="UTF-8">
