@@ -37,6 +37,13 @@
         exit();
     }
 
+    //Controllo lobby (stesso orario e data)
+    $controllo_data = controllo_data($email_utente, $data, $ora_fine, $ora_inizio, $conn);
+    if($controllo_data>0){
+        header("Location: form_lobby.php?err_msg_code=8");
+        exit();
+    }
+
     //Controlli sulla data
     date_default_timezone_set("Europe/Rome");
     $data_corrente = strtotime(date("Y-m-d"));
