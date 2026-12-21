@@ -139,7 +139,7 @@
                                 $cognome = htmlspecialchars($row['cognome']);
                             }
                             
-                            $testo = str_replace("\\r\\n","<br>",htmlspecialchars($row['testo']));
+                            $testo = nl2br(htmlspecialchars($row['testo']));
                             $data_invio = htmlspecialchars($row['data_invio']);
                             $ora_invio = htmlspecialchars($row['ora_invio']);
                             $data_ora = formattaData($data_invio) . " | " . formattaOra($ora_invio);                                    
