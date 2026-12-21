@@ -26,7 +26,25 @@
         .app-navbar .nav-link-account:hover { background-color: var(--viola); color: #fff; }
 
         /* ===== BOX DI BENVENUTO ===== */
-        .hero { background: linear-gradient(135deg, var(--viola), var(--azzurro)); color: #fff; border-radius: 1.25rem; }
+        .hero { background: linear-gradient(135deg, var(--viola)50%, var(--azzurro)100%); color: #fff; border-radius: 1.25rem; }
+        .btn-home-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            padding: .55rem 1.25rem;
+            border-radius: 50rem;
+            background: transparent;
+            border: 2px solid #fff;
+            color: #fff;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all .2s ease;
+        }
+
+        .btn-home-outline:hover {
+            background: #fff;
+            color: var(--viola);
+        }
 
         /* ===== PAGINA RECENSIONI ===== */
         .quando { display:block; color:#6b7280; font-size:.85rem; margin-bottom:6px; }

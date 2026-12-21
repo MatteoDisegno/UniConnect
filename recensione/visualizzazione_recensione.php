@@ -81,9 +81,14 @@
         </nav>
 
         <main class="container app-container pt-4 pb-4">
-            <section class="hero p-4 mb-4">
-                <h1 class="h2 fw-bold mb-1">Recensioni</h1>
-                <p class="mb-0">Scopri cosa pensano gli altri studenti di UniConnect!</p>
+            <section class="hero p-4 mb-3 d-flex justify-content-between align-items-center flex-wrap gap-3">
+                <div>
+                    <h1 class="h2 fw-bold mb-1">Recensioni</h1>
+                    <p class="mb-0">Scopri cosa pensano gli altri studenti di UniConnect!</p>
+                </div>
+                <a class="btn-home-outline" href="../home.php">
+                    <i class="bi bi-house-door-fill"></i> Torna alla Home
+                </a>
             </section>
 
             <!-- 1. ISTOGRAMMA -->
