@@ -39,7 +39,7 @@
     $controllo_data = controllo_data($email_utente,$data,$fine,$inizio,$conn);
 
     if($controllo_data>0){
-        $_SESSION["err_msg"] = "Stai già partecipando ad una Lobby in questo orario!";
+        $_SESSION["err_msg"] = "Stai già partecipando ad una Lobby in questa data nella stessa fascia oraria!";
         header("Location: ../home.php?");
         exit();
     }

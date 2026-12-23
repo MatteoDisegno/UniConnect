@@ -17,15 +17,15 @@
         exit();
     }
 
-    $titolo = $conn->real_escape_string($_POST['titolo']);
-    $descrizione = $conn->real_escape_string($_POST['descrizione']);
-    $capienza = $conn->real_escape_string($_POST['capienza']);
-    $categoria = $conn->real_escape_string($_POST['categoria']);
-    $luogo = $conn->real_escape_string($_POST['luogo']);
-    $data = $conn->real_escape_string($_POST['data']);
+    $titolo = trim($_POST['titolo']);
+    $descrizione = trim($_POST['descrizione']);
+    $capienza = (int)$_POST['capienza'];
+    $categoria = trim($_POST['categoria']);
+    $luogo = trim($_POST['luogo']);
+    $data = $_POST['data'];
     $data_programmata = strtotime($data);
-    $ora_inizio = $conn->real_escape_string($_POST['ora_inizio']);
-    $ora_fine = $conn->real_escape_string($_POST['ora_fine']);
+    $ora_inizio = $_POST['ora_inizio'];
+    $ora_fine = $_POST['ora_fine'];
 
     //Controlli sulla capienza (sebbene ci sono gli stessi limiti nel form_lobby.php)
     if($capienza<3){

@@ -6,22 +6,36 @@
         <title>UniConnect Home</title>
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-        <link rel="stylesheet" href="stile_index.css">
+        <link rel="stylesheet" href="stile_index.css?v=2">
     </head>
     <body>
-        <!-- Barra superiore: logo a sinistra, pulsanti a destra -->
-        <nav class="navbar app-navbar">
+        <!-- Barra superiore: logo a sinistra, pulsanti a destra (menu a tendina su schermi piccoli) -->
+        <nav class="navbar navbar-expand-lg app-navbar">
             <div class="container-fluid">
                 <a class="navbar-brand m-0" href="index.php">
                     <img src="logo.png" alt="UniConnect" class="navbar-logo">
                 </a>
-                <div class="d-flex align-items-center gap-2">
-                    <a class="nav-link-sezione text-decoration-none" href="#come-funziona">Come funziona</a>
-                    <a class="btn-registrati text-decoration-none" href="registrazione/form_registrazione.php">
+
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipale" aria-controls="menuPrincipale" aria-expanded="false" aria-label="Apri il menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="menuPrincipale">
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
+                        <li class="nav-item">
+                            <a class="nav-link-sezione text-decoration-none" href="#come-funziona">Come funziona</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="btn-registrati text-decoration-none" href="registrazione/form_registrazione.php">
                                 <i class="bi bi-person-plus me-2"></i>Registrati
-                    <a class="btn-accedi text-decoration-none" href="login/login_form.php">
-                        <i class="bi bi-box-arrow-in-right"></i>Accedi
-                    </a>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="btn-accedi text-decoration-none" href="login/login_form.php">
+                                <i class="bi bi-box-arrow-in-right"></i>Accedi
+                            </a>
+                        </li>
+                    </ul>
                 </div>
             </div>
         </nav>
@@ -44,14 +58,14 @@
                             <a class="btn-hero-principale text-decoration-none" href="login/login_form.php">
                                 <i class="bi bi-box-arrow-in-right me-2"></i>Accedi
                             </a>
-                            <a class="btn-hero-secondario text-decoration-none" href="registrazione/form_registrazione.php"">
+                            <a class="btn-hero-secondario text-decoration-none" href="registrazione/form_registrazione.php">
                                 <i class="bi bi-person-plus me-2"></i>Registrati
                             </a>
                         </div>
                     </div>
 
                     <!-- Esempio di Lobby -->
-                    <div class="col-lg-6 d-none d-md-block">
+                    <div class="col-lg-6">
                         <div class="anteprima-wrapper">
                             <div class="anteprima-lobby">
                                 <div class="anteprima-testata d-flex justify-content-between align-items-center">
@@ -125,5 +139,6 @@
             <p class="mb-0">Sviluppato da Matteo Disegno, Chiara Lippolis, Michele Lorusso</p>
         </footer>
 
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
     </body>
 </html>

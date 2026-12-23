@@ -117,8 +117,7 @@ body {
 }
 
 /* Campi del form */
-.form-control,
-.errore {
+.form-control {
     border-radius: .75rem;
     padding: .55rem .85rem;
     font-size: .95rem;
@@ -134,8 +133,25 @@ body {
     color: #64748b;
 }
 
+/* Messaggi di errore */
 .errore {
+    margin: 1rem 0 0;
+    padding: .75rem 1rem;
+    background-color: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+    border-left: 4px solid #dc2626;
+    border-radius: .75rem;
+    font-size: .88rem;
+    font-weight: 500;
+    width: 100%;
     overflow-wrap: anywhere;
+}
+
+.errore i {
+    color: #dc2626;
+    font-size: 1.1rem;
+    flex-shrink: 0;
 }
 
 /* Pulsanti */

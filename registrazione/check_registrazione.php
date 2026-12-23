@@ -4,9 +4,12 @@
     
     include("../connessione_db.inc");
 
-    $email = $_POST["email"];
+    $email = trim($_POST["email"]);
     $password = $_POST["password"];
-    $eta = $_POST["eta"];
+    $eta = (int)$_POST["eta"];
+    $nome = trim($_POST["nome"]);
+    $cognome = trim($_POST["cognome"]);
+    $corso = trim($_POST["corso"]);
 
     $dominio = "@studenti.poliba.it";
 
@@ -22,12 +25,12 @@
     }else{
         
       //CONTROLLO DOMINIO
-       /* $dominio_email = strstr($email, '@'); 
+       $dominio_email = strstr($email, '@'); 
        if(strcmp($dominio,$dominio_email) != 0){
          $msg = "Indirizzo mail non valido!";
          header('Location: form_registrazione.php?msg_dom='.$msg);
          exit;
-       } */
+       }
 
        //CONTROLLO ETA'
        if($eta <= 0) {
@@ -47,11 +50,11 @@
             exit;
         }
         $_SESSION["email_reg"] = $email;
-        $_SESSION["password_reg"] = $_POST["password"];
-        $_SESSION["nome_reg"] = $_POST["nome"];
-        $_SESSION["cognome_reg"] = $_POST["cognome"];
-        $_SESSION["eta_reg"] = $_POST["eta"];
-        $_SESSION["corso_reg"] = $_POST["corso"];
+        $_SESSION["password_reg"] = $password;
+        $_SESSION["nome_reg"] = $nome;
+        $_SESSION["cognome_reg"] = $cognome;
+        $_SESSION["eta_reg"] = $eta;
+        $_SESSION["corso_reg"] = $corso;
         header('Location: invio_mail_verifica.php');
     }
 ?>
