@@ -10,7 +10,7 @@
     $titolo = "Accesso non consentito";
     switch($codice){
             case 1:
-                $contenuto = "Tentativo illegale di inserzione di un messaggio ad una Lobby a cui non partecipi";
+                $contenuto = "Tentativo illegale di inserzione di un messaggio in una Lobby a cui non partecipi";
                 break;
             case 2:
                 $contenuto = "Tentativo illegale di visualizzazione degli utenti di una Lobby a cui non partecipi";
@@ -19,13 +19,13 @@
                 $contenuto = "Tentativo illegale di visualizzazione della chat di una Lobby a cui non partecipi";
                 break;
             case 4:
-                $contenuto = "Tentativo illegale di inserimento di questionario ad una lobby a cui non partecipi oppure non è scaduta";
+                $contenuto = "Tentativo illegale di inserimento di un questionario in una lobby a cui non partecipi oppure non scaduta";
                 break;
             case 5:
                 $contenuto = "Tentativo illegale di inserimento di un valore non consentito nel questionario";
                 break;
             case 6:
-                $contenuto = "Tentativo illegale di valutare una Lobby già valutata";
+                $contenuto = "Tentativo illegale di valutazione di una una Lobby già valutata";
                 break;
             case 7:
                 $contenuto = "Tentativo illegale di inserzione di un messaggio in una Lobby scaduta";

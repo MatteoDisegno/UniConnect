@@ -55,8 +55,8 @@
                                 $contenuto = htmlspecialchars($_GET["msg_dom"]);
                                 echo "
                                 <div class='col-12'>
-                                    <div class='alert alert-danger errore mb-0 d-flex align-items-center' role='alert'>
-                                        <i class='bi bi-exclamation-triangle-fill me-2 flex-shrink-0'></i><span>$contenuto</span>
+                                    <div class='alert alert-danger errore mb-0 d-flex align-items-center text-start' role='alert'>
+                                        <i class='bi bi-exclamation-triangle-fill me-3 flex-shrink-0'></i><span>$contenuto</span>
                                     </div>
                                 </div>
                                 ";

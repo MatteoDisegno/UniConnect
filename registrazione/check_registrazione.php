@@ -27,7 +27,7 @@
       //CONTROLLO DOMINIO
        $dominio_email = strstr($email, '@'); 
        if(strcmp($dominio,$dominio_email) != 0){
-         $msg = "Indirizzo mail non valido!";
+         $msg = "Indirizzo email non valido: l'accesso è riservato agli studenti del Politecnico di Bari, assicurati di usare un account $dominio";
          header('Location: form_registrazione.php?msg_dom='.$msg);
          exit;
        }
