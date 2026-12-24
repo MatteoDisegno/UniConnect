@@ -48,7 +48,7 @@
         <title>Recensioni</title>
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-        <link rel="stylesheet" href="stile_visualizzazione_recensione.css">
+        <link rel="stylesheet" href="stile_visualizzazione_recensione.css?v=2">
     </head>
     <body>
         <nav class="navbar navbar-expand-lg fixed-top app-navbar">
@@ -81,9 +81,14 @@
         </nav>
 
         <main class="container app-container pt-4 pb-4">
-            <section class="hero p-4 mb-4">
-                <h1 class="h2 fw-bold mb-1">Recensioni</h1>
-                <p class="mb-0">Scopri cosa pensano gli altri studenti di UniConnect!</p>
+            <section class="hero p-4 mb-3 d-flex justify-content-between align-items-center flex-wrap gap-3">
+                <div>
+                    <h1 class="h2 fw-bold mb-1">Recensioni</h1>
+                    <p class="mb-0">Scopri cosa pensano gli altri studenti di UniConnect!</p>
+                </div>
+                <a class="btn-home-outline" href="../home.php">
+                    <i class="bi bi-house-door-fill"></i> Torna alla Home
+                </a>
             </section>
 
             <!-- 1. ISTOGRAMMA -->

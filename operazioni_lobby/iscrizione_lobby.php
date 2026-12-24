@@ -27,7 +27,22 @@
     /*
     Bisogna rifare tutti i controlli se la lobby selezionata è idonea
     */
+
     $id_lobby_scelta = $_POST["id_lobby_scelta"];
+
+    $sql = "SELECT * FROM lobby WHERE id_lobby=?";
+    $result = $conn->execute_query($sql,[$id_lobby_scelta]);
+    $row = $result -> fetch_assoc();
+    $data = $row['data'];
+    $fine = $row['ora_fine'];
+    $inizio = $row['ora_inizio'];
+    $controllo_data = controllo_data($email_utente,$data,$fine,$inizio,$conn);
+
+    if($controllo_data>0){
+        $_SESSION["err_msg"] = "Stai già partecipando ad una Lobby in questa data nella stessa fascia oraria!";
+        header("Location: ../home.php?");
+        exit();
+    }
   
 
     $sql = "

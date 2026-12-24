@@ -6,16 +6,16 @@ if(session_status()==PHP_SESSION_NONE){
 include("../check_login.inc");
 include("../connessione_db.inc");
 
-$nome = $conn ->real_escape_string($_POST['nome']);
-$cognome = $conn ->real_escape_string($_POST['cognome']);
-$eta = $conn ->real_escape_string($_POST['eta']);
-$corso = $conn ->real_escape_string($_POST['corso']);
+$nome = trim($_POST['nome']);
+$cognome = trim($_POST['cognome']);
+$eta = (int)$_POST['eta'];
+$corso = trim($_POST['corso']);
 
 
 $email = $_SESSION['email_utente'];
 
 if($eta <= 0) {
-    $msg = "Inserire età valida";
+    $msg = "Inserire età valida!";
     header('Location: form_modifica_account.php?msg='.$msg);
     exit;
 }

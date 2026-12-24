@@ -60,7 +60,7 @@
                     <div class="corpo-errore">
                         <i class="bi bi-exclamation-triangle-fill icona-errore"></i>
                         <div class="testo-errore">
-                            <h5>Attenzione</h5>
+                            <h5>Attenzione:</h5>
                             <p><?php echo $err_msg; ?></p>
                         </div>
                     </div>
