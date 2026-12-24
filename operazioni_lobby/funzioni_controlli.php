@@ -127,4 +127,20 @@
         return $num_iscritti;
     }
 
+    function controllo_data($email,$data,$fine,$inizio,$database){
+        $sql = "
+            SELECT COUNT(*) AS cont_data
+            FROM partecipazioni
+            JOIN lobby ON partecipazioni.id_lobby = lobby.id_lobby
+                WHERE partecipazioni.email=?
+                AND lobby.data=?
+                AND lobby.ora_inizio < ? 
+                AND lobby.ora_fine > ?;
+        ";
+
+        $result = $database->execute_query($sql, [$email, $data, $fine, $inizio]);
+        $row = $result->fetch_assoc();
+        return $row['cont_data'];
+    }
+
 ?>

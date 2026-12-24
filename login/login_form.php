@@ -61,11 +61,6 @@
                         </div>
                     </div>
 
-                    <!-- <div class="text-center" class="btn btn-primary">
-                        <p>Non sei registrato? <a href="FormRegistrazione.php">Registrati!</a></p>
-                        <p>Hai dimenticato la password? <a href="Email_cambio_password.html">Cambia password</a></p>
-                    </div> -->
-
                     <button type="submit" class="btn-login btn-pieno border-0 w-100 mb-2">
                         <i class="bi bi-box-arrow-in-right me-2"></i>Invia
                     </button>

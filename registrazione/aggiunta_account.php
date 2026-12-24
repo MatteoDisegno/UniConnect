@@ -19,8 +19,6 @@
         $query = "INSERT INTO `utente`(`email`, `password`, `nome`, `cognome`, `eta`, `corso`, `stato_account`) 
         VALUES (?, ?, ?, ? ,?, ? ,1)";
 
-        echo "$query";
-
         $conn->execute_query($query,[$email,$hashed_password,$nome,$cognome,$eta,$corso]);
 
         unset($_SESSION['email_reg']);
@@ -32,8 +30,10 @@
         unset($_SESSION['codice_conferma']);
 
         header('Location: ../index.php');
+        exit;
     }else{
         header("Location: form_codice_conferma.php?err_msg=Codice sbagliato!");
+        exit;
     }
 
 ?>

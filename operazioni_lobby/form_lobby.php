@@ -108,6 +108,9 @@
                         case 7:
                            $contenuto = "La durata minima delle Lobby è di almeno 10 minuti!";
                            break;
+                        case 8:
+                           $contenuto = "Stai già partecipando ad una Lobby in questa data nella stessa fascia oraria!";
+                           break;
                         default:
                            $contenuto = "Ops...qualcosa è andato storto!";
                      }
